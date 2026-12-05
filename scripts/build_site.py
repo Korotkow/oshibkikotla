@@ -17,6 +17,7 @@ BRANDS = [
     ("bosch", "Bosch", "Коды ошибок газовых котлов Bosch"),
     ("buderus", "Buderus", "Коды ошибок котлов Buderus"),
     ("grand-ital", "Grand Ital", "Коды ошибок газовых котлов Grand Ital"),
+    ("ferroli", "Ferroli", "Коды ошибок газовых котлов Ferroli"),
 ]
 
 FAVICON_SVG = (
@@ -93,6 +94,13 @@ def main():
     (SITE / "proizvoditeli").mkdir()
     (SITE / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     errors_data = read_json(ROOT / "data" / "errors.json", {"errors": []})
+    for extra_name in ("errors_extra_2026-12-06a.json", "errors_extra_2026-12-06b.json"):
+        extra = read_json(ROOT / "data" / extra_name, {"errors": []})
+        existing_slugs = {e.get("slug") for e in errors_data.get("errors", [])}
+        for extra_error in extra.get("errors", []):
+            if extra_error.get("slug") and extra_error.get("slug") not in existing_slugs:
+                errors_data.setdefault("errors", []).append(extra_error)
+                existing_slugs.add(extra_error.get("slug"))
     discovered = read_json(ROOT / "data" / "discovered.json", {"items": []})
     errors = [e for e in errors_data.get("errors", []) if e.get("verified") and e.get("slug") and e.get("source_url") and e.get("verified_at")]
 
