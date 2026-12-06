@@ -3,6 +3,7 @@
 import base64
 import html
 import json
+import urllib.request
 import shutil
 from pathlib import Path
 
@@ -29,6 +30,39 @@ COVERS = {
     "ferroli": "Ferroli DIVAtech D",
     "ariston": "Ariston CLAS EVO",
     "protherm": "Protherm Panther",
+}
+
+MANUALS = {
+    "bosch": "https://baltgaz.ru/upload/iblock/731/pklc4anyzyvqa9hm12ys80m76f21nyaa/%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%206000-24%D1%81.pdf",
+    "buderus": "https://kermi-fko.ru/files/editors/Doc/Buderus/Logamax%20U072/6720882241-buderus.pdf",
+    "navien": "https://termo-volga.ru/upload/iblock/d78/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%20USER%20MANUAL_Deluxe_Coaxial(10K-30K).pdf",
+    "ferroli": "https://service.ferroli.ru/files/12983",
+    "ariston": "https://www.c-o-k.ru/library/instructions/ariston/gazovie-nastennie-kotly/20264/67444.pdf",
+    "protherm": "https://www.c-o-k.ru/library/instructions/protherm/gazovie-nastennie-kotly/17892/62215.pdf",
+}
+
+# Вырезки официальных руководств: slug -> (марка, страница PDF, x0, y0, x1, y1), координаты в пунктах страницы.
+EXCERPT_DEFS = {
+    "gaz6000-c6": ("bosch", 38, 35, 274, 560, 322),
+    "gaz6000-c7": ("bosch", 38, 35, 322, 560, 346),
+    "gaz6000-ce": ("bosch", 38, 35, 346, 560, 370),
+    "gaz6000-e9": ("bosch", 38, 35, 419, 560, 548),
+    "gaz6000-ea": ("bosch", 38, 35, 548, 560, 789),
+    "gaz6000-fd": ("bosch", 39, 35, 124, 560, 140),
+    "u072-2e": ("buderus", 36, 38, 547, 560, 591),
+    "u072-3c": ("buderus", 36, 38, 608, 560, 652),
+    "u072-4c": ("buderus", 37, 38, 66, 560, 184),
+    "u072-6a": ("buderus", 37, 38, 230, 560, 488),
+    "deluxe-02": ("navien", 48, 40, 345, 372, 376),
+    "deluxe-03": ("navien", 48, 40, 121, 372, 146),
+    "deluxe-12": ("navien", 48, 40, 172, 372, 197),
+    "deluxe-13": ("navien", 48, 40, 401, 372, 422),
+    "divatech-a01": ("ferroli", 21, 14, 79, 298, 332),
+    "divatech-f05": ("ferroli", 23, 14, 22, 298, 316),
+    "divatech-f37": ("ferroli", 24, 14, 270, 298, 351),
+    "clasevo-108": ("ariston", 30, 26, 307, 300, 454),
+    "panther-f20": ("protherm", 9, 35, 161, 560, 272),
+    "panther-f22": ("protherm", 9, 35, 271, 560, 527),
 }
 
 FAVICON_SVG = (
@@ -110,6 +144,52 @@ def main():
                 covers_dst.joinpath(cover_file.name).write_bytes(base64.b64decode(cover_file.read_text(encoding="utf-8").strip()))
             except Exception as decode_error:
                 print(f"Обложка {cover_file.name}: не декодирована ({decode_error})")
+    excerpts_dst = SITE / "assets" / "excerpts"
+    try:
+        import pymupdf as fitz
+    except Exception:
+        fitz = None
+        print("Вырезки: pymupdf недоступен, пропускаем")
+    if fitz is not None:
+        excerpts_dst.mkdir(parents=True, exist_ok=True)
+        cache_dir = Path("/tmp/manuals")
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        pdf_files = {}
+        for brand_name, manual_url in MANUALS.items():
+            dest = cache_dir / (brand_name + ".pdf")
+            try:
+                if not dest.exists() or dest.stat().st_size < 2000:
+                    req = urllib.request.Request(manual_url, headers={"User-Agent": "Mozilla/5.0"})
+                    dest.write_bytes(urllib.request.urlopen(req, timeout=90).read())
+            except Exception as dl_err:
+                print(f"Вырезка {brand_name}: PDF не скачан ({dl_err})")
+                continue
+            pdf_files[brand_name] = dest
+        done = 0
+        for slug_key, (brand_name, page_no, ex0, ey0, ex1, ey1) in EXCERPT_DEFS.items():
+            pdf_file = pdf_files.get(brand_name)
+            if pdf_file is None:
+                continue
+            try:
+                doc = fitz.open(pdf_file)
+                pix = doc[page_no - 1].get_pixmap(matrix=fitz.Matrix(2.0, 2.0), clip=fitz.Rect(ex0, ey0, ex1, ey1), alpha=False)
+                blob = None
+                try:
+                    from PIL import Image as _PilImage
+                    import io as _PilIo
+                    img = _PilImage.frombytes("RGB", (pix.width, pix.height), pix.samples).convert("L")
+                    buf = _PilIo.BytesIO()
+                    img.save(buf, "WEBP", quality=60, method=6)
+                    blob = buf.getvalue()
+                except ImportError:
+                    blob = pix.tobytes("png")
+                doc.close()
+            except Exception as ex_err:
+                print(f"Вырезка {slug_key}: ошибка ({ex_err})")
+                continue
+            excerpts_dst.joinpath(slug_key + ".webp").write_bytes(blob)
+            done += 1
+        print(f"Вырезки: сгенерировано {done}/{len(EXCERPT_DEFS)}")
     (SITE / "kody-oshibok").mkdir()
     (SITE / "proizvoditeli").mkdir()
     (SITE / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
@@ -148,6 +228,9 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 .cover{margin:28px 0;text-align:center}
 .cover img{max-width:300px;border:1px solid var(--line);border-radius:8px}
 .cover figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+.excerpt{margin:24px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.excerpt img{width:100%;height:auto;border:1px solid #e5e5e5;border-radius:6px}
+.excerpt figcaption{color:var(--muted);font-size:14px;margin-top:10px}
 """
     (SITE / "assets" / "style.css").write_text(css, encoding="utf-8")
 
@@ -215,6 +298,13 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
                 '<div class="quotebox"><div class="qhead">Дословно из руководства</div>'
                 '<blockquote class="qtext">' + esc(q.get("text", "")) + "</blockquote>"
                 '<div class="qsrc">' + esc(e.get("source_name", "Руководство производителя")) + ", " + esc(q.get("page", "")) + "</div></div>"
+            )
+        exc_file = SITE / "assets" / "excerpts" / (slug + ".webp")
+        if slug in EXCERPT_DEFS and exc_file.exists():
+            exc_brand, exc_pg = EXCERPT_DEFS[slug][0], EXCERPT_DEFS[slug][1]
+            extra_html += (
+                f'<figure class="excerpt"><img src="/oshibkikotla/assets/excerpts/{slug}.webp" alt="Фрагмент официального руководства: ошибка {code}" loading="lazy">'
+                f'<figcaption>Фрагмент официального руководства ({brand}, стр. {exc_pg}) — сверяйте с вашей моделью.</figcaption></figure>'
             )
         if brand_slug in COVERS:
             extra_html += (
