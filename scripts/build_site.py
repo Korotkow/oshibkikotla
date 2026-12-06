@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a static, source-backed boiler error directory."""
+import base64
 import html
 import json
 import shutil
@@ -19,6 +20,16 @@ BRANDS = [
     ("grand-ital", "Grand Ital", "Коды ошибок газовых котлов Grand Ital"),
     ("ferroli", "Ferroli", "Коды ошибок газовых котлов Ferroli"),
 ]
+
+# Обложки руководств (assets/covers/*.webp в репо хранятся как base64-текст; при сборке декодируются)
+COVERS = {
+    "bosch": "Bosch Gaz 6000 W",
+    "buderus": "Buderus Logamax U072",
+    "navien": "Navien Deluxe Coaxial",
+    "ferroli": "Ferroli DIVAtech D",
+    "ariston": "Ariston CLAS EVO",
+    "protherm": "Protherm Panther",
+}
 
 FAVICON_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
@@ -90,17 +101,27 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "assets").mkdir(parents=True)
+    covers_src = ROOT / "assets" / "covers"
+    if covers_src.exists():
+        covers_dst = SITE / "assets" / "covers"
+        covers_dst.mkdir(parents=True, exist_ok=True)
+        for cover_file in sorted(covers_src.glob("*.webp")):
+            try:
+                covers_dst.joinpath(cover_file.name).write_bytes(base64.b64decode(cover_file.read_text(encoding="utf-8").strip()))
+            except Exception as decode_error:
+                print(f"Обложка {cover_file.name}: не декодирована ({decode_error})")
     (SITE / "kody-oshibok").mkdir()
     (SITE / "proizvoditeli").mkdir()
     (SITE / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     errors_data = read_json(ROOT / "data" / "errors.json", {"errors": []})
-    for extra_name in ("errors_extra_2026-12-06a.json", "errors_extra_2026-12-06b.json"):
+    for extra_name in ("errors_extra_2026-12-06a.json", "errors_extra_2026-12-06b.json", "errors_extra_2026-12-06c.json"):
         extra = read_json(ROOT / "data" / extra_name, {"errors": []})
         existing_slugs = {e.get("slug") for e in errors_data.get("errors", [])}
         for extra_error in extra.get("errors", []):
             if extra_error.get("slug") and extra_error.get("slug") not in existing_slugs:
                 errors_data.setdefault("errors", []).append(extra_error)
                 existing_slugs.add(extra_error.get("slug"))
+    quotes = read_json(ROOT / "data" / "quotes.json", {}).get("quotes", {})
     discovered = read_json(ROOT / "data" / "discovered.json", {"items": []})
     errors = [e for e in errors_data.get("errors", []) if e.get("verified") and e.get("slug") and e.get("source_url") and e.get("verified_at")]
 
@@ -118,6 +139,15 @@ a{color:var(--accent)}.notice{padding:18px 20px;border-left:3px solid var(--acce
 table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}th{background:var(--panel)}
 footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:600px){.top{align-items:flex-start;flex-direction:column;gap:10px}.top-nav{order:3}main{padding-top:36px}table{font-size:14px}}
+
+.quotebox{padding:18px 20px;border-left:4px solid var(--accent);background:var(--panel);border-radius:8px;margin:28px 0}
+.qhead{font-weight:750;font-size:15px;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.qtext{margin:0;color:var(--text);font-style:italic;line-height:1.6}
+.qsrc{margin-top:10px;color:var(--muted);font-size:14px}
+.verifybox{padding:16px 20px;border:2px solid #f0883e;background:rgba(240,136,62,.08);border-radius:10px;margin:28px 0;font-size:17px}
+.cover{margin:28px 0;text-align:center}
+.cover img{max-width:300px;border:1px solid var(--line);border-radius:8px}
+.cover figcaption{color:var(--muted);font-size:14px;margin-top:8px}
 """
     (SITE / "assets" / "style.css").write_text(css, encoding="utf-8")
 
@@ -178,10 +208,25 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
         source_url, source_name = esc(e.get("source_url")), esc(e.get("source_name", "Руководство производителя"))
         brand_slug = next((b[0] for b in BRANDS if b[1].lower() == str(e.get("brand", "")).lower()), "proizvoditeli")
         canonical = BASE + "/kody-oshibok/" + slug + ".html"
+        extra_html = ""
+        q = quotes.get(e["slug"])
+        if q:
+            extra_html = (
+                '<div class="quotebox"><div class="qhead">Дословно из руководства</div>'
+                '<blockquote class="qtext">' + esc(q.get("text", "")) + "</blockquote>"
+                '<div class="qsrc">' + esc(e.get("source_name", "Руководство производителя")) + ", " + esc(q.get("page", "")) + "</div></div>"
+            )
+        if brand_slug in COVERS:
+            extra_html += (
+                '<div class="verifybox">&#9888;&#65039; <strong>Обязательно сверьте!</strong> Один и тот же код у разных серий означает разные неисправности. '
+                "Сверьте название модели своего котла с обложкой руководства ниже и откройте свою инструкцию, прежде чем выполнять действия.</div>"
+                f'<figure class="cover"><img src="/oshibkikotla/assets/covers/{brand_slug}.webp" alt="Обложка руководства {brand} {model}" loading="lazy"><figcaption>Титульная страница руководства, по которому сверена карточка: {brand} {model}. Сверьте вашу модель.</figcaption></figure>'
+            )
         body = f"""
 <p class="muted"><a href="/oshibkikotla/">Главная</a> / <a href="/oshibkikotla/{brand_slug}/">{brand}</a> / {model}</p>
 <h1>Ошибка {code} на котле {brand} {model}</h1>
 <p class="lead">{title}. Расшифровка приведена для серии {model}; у других моделей {brand} значение кода может отличаться.</p>
+{extra_html}
 <h2>Что означает ошибка {code}</h2><p>{description}</p>
 <h2>Что может сделать пользователь</h2><p>{user_action}</p>
 <table><tbody><tr><th>Производитель</th><td>{brand}</td></tr><tr><th>Серия</th><td>{model}</td></tr><tr><th>Код</th><td>{code}</td></tr><tr><th>Статус проверки</th><td>Сверено с руководством производителя</td></tr><tr><th>Дата проверки</th><td>{esc(e["verified_at"])}</td></tr></tbody></table>
