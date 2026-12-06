@@ -101,6 +101,21 @@ def read_json(path, default):
         return default
 
 
+def ensure_build_deps():
+    try:
+        import pymupdf  # noqa: F401
+        import PIL  # noqa: F401
+        return
+    except ImportError:
+        pass
+    try:
+        import subprocess
+        import sys
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pymupdf", "pillow"], check=True)
+    except Exception as deps_err:
+        print(f"Вырезки: не удалось установить зависимости ({deps_err})")
+
+
 def page(title, description, body, canonical):
     verification = (
         '<meta name="yandex-verification" content="bba4b88a5064b4c5" />'
@@ -145,6 +160,7 @@ def main():
             except Exception as decode_error:
                 print(f"Обложка {cover_file.name}: не декодирована ({decode_error})")
     excerpts_dst = SITE / "assets" / "excerpts"
+    ensure_build_deps()
     try:
         import pymupdf as fitz
     except Exception:
