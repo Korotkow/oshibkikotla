@@ -148,11 +148,12 @@ def page(title, description, body, canonical):
 {YANDEX_METRIKA}
 </head><body>
 <header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><span>Справочник неисправностей</span></header>
-<main>{body}</main>
 <aside class="promo">
+<img class="promo-img" src="/oshibkikotla/assets/promo.webp" alt="Разработка сайтов и веб-приложений — Константин Коротков" loading="lazy">
 <div class="promo-head">Нужен программист?</div>
-<p>Константин Коротков — разработка сайтов и веб-приложений, интеграции ИИ, автоматизация Excel/1С, SEO и продвижение. Портфолио и заказы: <a href="https://ipkorotkov.online/">ipkorotkov.online</a></p>
+<p>Константин Коротков — разработка сайтов и веб-приложений, интеграции ИИ, автоматизация Excel/1С, SEO и продвижение. Портфолио и заказы: <a href="https://ipkorotkov.online/" rel="nofollow noopener">ipkorotkov.online</a></p>
 </aside>
+<main>{body}</main>
 <footer>Справочник ошибок газовых котлов · Всегда сверяйте код с руководством конкретной модели</footer>
 </body></html>"""
 
@@ -170,6 +171,13 @@ def main():
                 covers_dst.joinpath(cover_file.name).write_bytes(base64.b64decode(cover_file.read_text(encoding="utf-8").strip()))
             except Exception as decode_error:
                 print(f"Обложка {cover_file.name}: не декодирована ({decode_error})")
+    promo_src = ROOT / "assets" / "promo"
+    if promo_src.exists():
+        for promo_file in sorted(promo_src.glob("*.b64")):
+            try:
+                (SITE / "assets" / promo_file.stem).write_bytes(base64.b64decode(promo_file.read_text(encoding="utf-8").strip()))
+            except Exception as decode_error:
+                print(f"Промо {promo_file.name}: не декодирован ({decode_error})")
     excerpts_dst = SITE / "assets" / "excerpts"
     ensure_build_deps()
     try:
@@ -258,7 +266,8 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 .excerpt{margin:24px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px}
 .excerpt img{width:100%;height:auto;border:1px solid #e5e5e5;border-radius:6px}
 .excerpt figcaption{color:var(--muted);font-size:14px;margin-top:10px}
-.promo{max-width:1080px;margin:40px auto 0;padding:18px 22px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel)}
+.promo{max-width:1080px;margin:0 auto 26px;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel)}
+.promo .promo-img{display:block;width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px}
 .promo-head{font-weight:750;font-size:15px;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .promo p{margin:0;color:#c9d1d9;font-size:15px}
 """
