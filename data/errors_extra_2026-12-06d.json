@@ -1,0 +1,69 @@
+{
+  "errors": [
+    {
+      "slug": "turbotec-f22",
+      "brand": "Vaillant",
+      "model": "atmoTEC pro/plus, turboTEC pro/plus (VU/VUW)",
+      "code": "F.22",
+      "title": "Ошибка F.22 котла Vaillant turboTEC / atmoTEC — слишком низкое давление в системе",
+      "description": "В таблице «Устранение неисправности» руководства Vaillant atmoTEC pro/plus и turboTEC pro/plus (0020195915_05) код F.22 означает «Слишком низкое давление в системе»: давление в системе слишком низкое, недостаток воды в системе отопления.",
+      "user_action": "Наполните систему отопления — подробный порядок наполнения приведён в руководстве на странице 15.",
+      "source_url": "https://image.stoking.ru/uploads/image/kotly-dlya-otopleniya/gazovye-kotly/vaillant/turbotec/10015249/rukovodsvto.pdf",
+      "source_name": "Vaillant atmoTEC pro/plus, turboTEC pro/plus — руководство по эксплуатации 0020195915_05, раздел «Устранение неисправности», с. 20",
+      "verified": true,
+      "verified_at": "2026-12-08"
+    },
+    {
+      "slug": "turbotec-f28",
+      "brand": "Vaillant",
+      "model": "atmoTEC pro/plus, turboTEC pro/plus (VU/VUW)",
+      "code": "F.28",
+      "title": "Ошибка F.28 котла Vaillant turboTEC / atmoTEC — не удаётся выполнить розжиг",
+      "description": "В таблице «Устранение неисправности» руководства Vaillant atmoTEC pro/plus и turboTEC pro/plus (0020195915_05) код F.28 означает «Не удается выполнить розжиг». После двух неудачных попыток розжига прибор переключается в режим неполадки.",
+      "user_action": "1. Проверьте, открыт ли газовый запорный кран. 2. Нажмите и удерживайте клавишу снятия сбоя в течение одной секунды — попыток снятия сбоя может быть не более трёх (≤3). 3. Если устранить сбой розжига попыткой снятия сбоя не удалось, обратитесь к специалисту.",
+      "source_url": "https://image.stoking.ru/uploads/image/kotly-dlya-otopleniya/gazovye-kotly/vaillant/turbotec/10015249/rukovodsvto.pdf",
+      "source_name": "Vaillant atmoTEC pro/plus, turboTEC pro/plus — руководство по эксплуатации 0020195915_05, раздел «Устранение неисправности», с. 20",
+      "verified": true,
+      "verified_at": "2026-12-08"
+    },
+    {
+      "slug": "turbotec-f33",
+      "brand": "Vaillant",
+      "model": "turboTEC pro/plus — изделие с вентилятором",
+      "code": "F.33",
+      "title": "Ошибка F.33 котла Vaillant turboTEC — ошибка реле давления",
+      "description": "В таблице «Устранение неисправности» руководства Vaillant turboTEC pro/plus и atmoTEC pro/plus (0020195915_05) код F.33 означает «Ошибка реле давления». Код относится к изделиям с вентилятором (turboTEC). Возможные причины: неисправно реле давления; заблокирована труба отходящих газов; неисправен вентилятор.",
+      "user_action": "Во всех трёх случаях мероприятие одно, по руководству: поручите специалисту устранить неполадку.",
+      "source_url": "https://image.stoking.ru/uploads/image/kotly-dlya-otopleniya/gazovye-kotly/vaillant/turbotec/10015249/rukovodsvto.pdf",
+      "source_name": "Vaillant atmoTEC pro/plus, turboTEC pro/plus — руководство по эксплуатации 0020195915_05, раздел «Устранение неисправности», с. 20",
+      "verified": true,
+      "verified_at": "2026-12-08"
+    },
+    {
+      "slug": "atmotec-f36",
+      "brand": "Vaillant",
+      "model": "atmoTEC pro/plus — изделие без вентилятора",
+      "code": "F.36",
+      "title": "Ошибка F.36 котла Vaillant atmoTEC — неполадка в системе воздуховодов/дымоходов",
+      "description": "В таблице «Устранение неисправности» руководства Vaillant atmoTEC pro/plus (0020195915_05) код F.36 означает «Неполадка в системе воздуховодов/дымоходов». Код относится к изделиям без вентилятора (atmoTEC). Возможная причина: заблокирована труба отходящих газов.",
+      "user_action": "По руководству: поручите специалисту устранить неполадку.",
+      "source_url": "https://image.stoking.ru/uploads/image/kotly-dlya-otopleniya/gazovye-kotly/vaillant/turbotec/10015249/rukovodsvto.pdf",
+      "source_name": "Vaillant atmoTEC pro/plus, turboTEC pro/plus — руководство по эксплуатации 0020195915_05, раздел «Устранение неисправности», с. 20",
+      "verified": true,
+      "verified_at": "2026-12-08"
+    },
+    {
+      "slug": "ecotec-f75",
+      "brand": "Vaillant",
+      "model": "ecoTEC plus (VU/VUW)",
+      "code": "F.75",
+      "title": "Ошибка F.75 котла Vaillant ecoTEC plus — ошибка насоса / недостаток воды",
+      "description": "В разделе 6.1 «Считывание сообщений об ошибках» руководства Vaillant ecoTEC plus (0020152390_01) код F.75 означает «Ошибка Насос/Недостаток воды». Сообщения об ошибках имеют приоритет перед всеми другими индикациями и выводятся на дисплей вместо основной маски; при одновременном возникновении нескольких ошибок — поочерёдно, на две секунды каждая.",
+      "user_action": "По руководству: если ваше изделие выводит сообщение об ошибке, обратитесь к специалисту.",
+      "source_url": "https://thermomir.ru/files/it/2174_5749.pdf",
+      "source_name": "Vaillant ecoTEC plus — руководство по эксплуатации 0020152390_01, раздел 6.1 «Считывание сообщений об ошибках», с. 13",
+      "verified": true,
+      "verified_at": "2026-12-08"
+    }
+  ]
+}
