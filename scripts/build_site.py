@@ -347,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
                 f'<figure class="excerpt"><img src="/oshibkikotla/assets/excerpts/{slug}.webp" alt="Фрагмент официального руководства: ошибка {code}" loading="lazy">'
                 f'<figcaption>Фрагмент официального руководства ({brand}, стр. {exc_pg}) — сверяйте с вашей моделью.</figcaption></figure>'
             )
-        cover_key = "vaillant-ecotec" if slug.startswith("ecotec") else brand_slug
+        cover_key = "vaillant-ecotec" if slug.startswith("ecotec") else ("vaillant-tec" if brand_slug == "vaillant" else brand_slug)
         if cover_key in COVERS:
             extra_html += (
                 '<div class="verifybox">&#9888;&#65039; <strong>Обязательно сверьте!</strong> Один и тот же код у разных серий означает разные неисправности. '
