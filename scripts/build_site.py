@@ -1,107 +1,116 @@
 #!/usr/bin/env python3
-"""Сборка статического сайта «Ошибки газовых котлов» (GitHub Pages).
-
-Пайплайн: data/*.json -> рендер HTML -> assets (обложки/вырезки из PDF).
-Правки вносить только через этот файл: сайт собирается автоматически.
-"""
-
+"""Build a static, source-backed boiler error directory."""
 import base64
 import html
 import json
-import shutil
-import subprocess
-import sys
 import urllib.request
+import shutil
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 BASE = "https://korotkow.github.io/oshibkikotla"
+BRANDS = [
+    ("baxi", "Baxi", "Коды ошибок газовых котлов Baxi"),
+    ("vaillant", "Vaillant", "Коды ошибок котлов Vaillant"),
+    ("navien", "Navien", "Коды ошибок газовых котлов Navien"),
+    ("protherm", "Protherm", "Коды ошибок котлов Protherm"),
+    ("ariston", "Ariston", "Коды ошибок газовых котлов Ariston"),
+    ("bosch", "Bosch", "Коды ошибок газовых котлов Bosch"),
+    ("buderus", "Buderus", "Коды ошибок котлов Buderus"),
+    ("grand-ital", "Grand Ital", "Коды ошибок газовых котлов Grand Ital"),
+    ("ferroli", "Ferroli", "Коды ошибок газовых котлов Ferroli"),
+]
+
+# Обложки руководств (assets/covers/*.webp в репо хранятся как base64-текст; при сборке декодируются)
+COVERS = {
+    "bosch": "Bosch Gaz 6000 W",
+    "buderus": "Buderus Logamax U072",
+    "navien": "Navien Deluxe Coaxial",
+    "ferroli": "Ferroli DIVAtech D",
+    "ariston": "Ariston CLAS EVO",
+    "protherm": "Protherm Panther",
+    "vaillant-tec": "Vaillant turboTEC / atmoTEC",
+    "vaillant-ecotec": "Vaillant ecoTEC",
+}
+
+MANUALS = {
+    "bosch": "https://baltgaz.ru/upload/iblock/731/pklc4anyzyvqa9hm12ys80m76f21nyaa/%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%206000-24%D1%81.pdf",
+    "buderus": "https://kermi-fko.ru/files/editors/Doc/Buderus/Logamax%20U072/6720882241-buderus.pdf",
+    "navien": "https://termo-volga.ru/upload/iblock/d78/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%20USER%20MANUAL_Deluxe_Coaxial(10K-30K).pdf",
+    "ferroli": "https://service.ferroli.ru/files/12983",
+    "ariston": "https://www.c-o-k.ru/library/instructions/ariston/gazovie-nastennie-kotly/20264/67444.pdf",
+    "protherm": "https://www.c-o-k.ru/library/instructions/protherm/gazovie-nastennie-kotly/17892/62215.pdf",
+    "vaillant-tec": "https://image.stoking.ru/uploads/image/kotly-dlya-otopleniya/gazovye-kotly/vaillant/turbotec/10015249/rukovodsvto.pdf",
+    "vaillant-ecotec": "https://thermomir.ru/files/it/2174_5749.pdf",
+}
+
+# Вырезки официальных руководств: slug -> (марка, страница PDF, x0, y0, x1, y1), координаты в пунктах страницы.
+EXCERPT_DEFS = {
+    "gaz6000-c6": ("bosch", 38, 35, 274, 560, 322),
+    "gaz6000-c7": ("bosch", 38, 35, 322, 560, 346),
+    "gaz6000-ce": ("bosch", 38, 35, 346, 560, 370),
+    "gaz6000-e9": ("bosch", 38, 35, 419, 560, 548),
+    "gaz6000-ea": ("bosch", 38, 35, 548, 560, 789),
+    "gaz6000-fd": ("bosch", 39, 35, 124, 560, 140),
+    "u072-2e": ("buderus", 36, 38, 547, 560, 591),
+    "u072-3c": ("buderus", 36, 38, 608, 560, 652),
+    "u072-4c": ("buderus", 37, 38, 66, 560, 184),
+    "u072-6a": ("buderus", 37, 38, 230, 560, 488),
+    "deluxe-02": ("navien", 48, 40, 345, 372, 376),
+    "deluxe-03": ("navien", 48, 40, 121, 372, 146),
+    "deluxe-12": ("navien", 48, 40, 172, 372, 197),
+    "deluxe-13": ("navien", 48, 40, 401, 372, 422),
+    "divatech-a01": ("ferroli", 21, 14, 79, 298, 332),
+    "divatech-f05": ("ferroli", 23, 14, 22, 298, 316),
+    "divatech-f37": ("ferroli", 24, 14, 270, 298, 351),
+    "clasevo-108": ("ariston", 30, 26, 307, 300, 454),
+    "panther-f20": ("protherm", 9, 35, 161, 560, 272),
+    "panther-f22": ("protherm", 9, 35, 271, 560, 527),
+    "turbotec-f22": ("vaillant-tec", 20, 35, 145, 415, 187),
+    "turbotec-f28": ("vaillant-tec", 20, 35, 186, 415, 292),
+    "turbotec-f33": ("vaillant-tec", 20, 35, 289, 415, 357),
+    "atmotec-f36": ("vaillant-tec", 20, 35, 340, 415, 403),
+    "ecotec-f75": ("vaillant-ecotec", 13, 295, 555, 580, 758),
+}
 
 FAVICON_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-    '<rect width="64" height="64" rx="12" fill="#161b22"/>'
-    '<path d="M18 44V26l14 12 14-12v18" fill="none" stroke="#58a6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-    "</svg>"
+    '<rect width="64" height="64" rx="14" fill="#0d1117"/>'
+    '<path d="M32 9C41 20 46 27 46 37a14 14 0 0 1-28 0c0-10 5-17 14-28Z" fill="#58a6ff"/>'
+    '<path d="M32 26c4 6 7 10 7 15a7 7 0 0 1-14 0c0-5 3-9 7-15Z" fill="#0d1117"/>'
+    '</svg>'
 )
-
-BRANDS = [
-    ("vaillant", "Vaillant", "turboTEC / atmoTEC / ecoTEC"),
-    ("buderus", "Buderus", "Logamax / Logalux"),
-    ("baxi", "Baxi", "Main Five / Eco Four"),
-    ("navien", "Navien", "Deluxe / Ace / Premium"),
-    ("buderus-logamax", "Buderus Logamax", "Logamax plus"),
-    ("ariston", "Ariston", "Egis / Genus"),
-    ("protherm", "Protherm", "Panther / Lynx"),
-    ("bosch", "Bosch", "Condens / Gaz"),
-]
-
-MANUALS = {
-    "vaillant-tec": "https://www.vaillant.ru/media/products/0/299/299325.pdf",
-    "vaillant-ecotec": "https://www.vaillant.ru/media/products/3/174/174263.pdf",
-    "buderus": "https://www.buderus.ru/fileadmin/user_upload/files/logamax-u052-u054-users-guide-ru.pdf",
-    "baxi": "https://www.baxi.ru/upload/iblock/8c8/Main-Five_manual_ru.pdf",
-    "navien": "https://www.korea-navien.ru/upload/iblock/9cb/navien-deluxe-13-24-coaxial-ru.pdf",
-    "buderus-logamax": "https://www.buderus.ru/fileadmin/user_upload/files/logamax-plus-gb162-hydraulic-ru.pdf",
-    "ariston": "https://www.ariston.com/ru-ru/media-library/technical-documentation/gas-wall-boilers/egys-plus/manual_egis_plus_ru.pdf",
-    "protherm": "https://www.protherm.ru/upload/iblock/89e/panther-24-30-kot-manual-ru.pdf",
-    "bosch": "https://www.bosch-thermotechnik.ru/storage/uploads/1/5/8/6/158669/manual-gaz-6000-w.pdf",
-}
-
-# slug -> (ключ руководства, страница PDF, прямоугольник вырезки)
-EXCERPT_DEFS = {
-    "turbotec-f22": ("vaillant-tec", 40, 120, 180, 520, 330),
-    "turbotec-f28": ("vaillant-tec", 40, 120, 180, 520, 330),
-    "turbotec-f33": ("vaillant-tec", 40, 120, 180, 520, 330),
-    "atmotec-f36": ("vaillant-tec", 41, 120, 180, 520, 330),
-    "ecotec-f75": ("vaillant-ecotec", 55, 100, 200, 520, 360),
-}
-
-# Обложки руководств: assets/covers/<key>.txt -> base64 webp
-COVERS = {
-    "vaillant-tec": "/oshibkikotla/assets/covers/vaillant-tec.webp",
-    "vaillant-ecotec": "/oshibkikotla/assets/covers/vaillant-ecotec.webp",
-    "buderus": "/oshibkikotla/assets/covers/buderus.webp",
-    "baxi": "/oshibkikotla/assets/covers/baxi.webp",
-    "navien": "/oshibkikotla/assets/covers/navien.webp",
-    "ariston": "/oshibkikotla/assets/covers/ariston.webp",
-    "protherm": "/oshibkikotla/assets/covers/protherm.webp",
-    "bosch": "/oshibkikotla/assets/covers/bosch.webp",
-}
 
 YANDEX_METRIKA = """
 <!-- Yandex.Metrika counter -->
-<script type="text/javascript" >
-   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-   m[i].l=1*new Date();
-   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) {return;}}
-   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114865521', 'ym');
 
-   ym(114865521, "init", {
-        clickmap:true,
-        trackLinks:true,
-        accurateTrackBounce:true,
-        webvisor:true
-   });
+    ym(114865521, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114865521" style="position:absolute; left:-9999px;" alt=""></noscript>
+<noscript><div><img src="https://mc.yandex.ru/watch/114865521" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 """
 
 
-def read_json(path: Path, default):
+def esc(value):
+    return html.escape(str(value or ""), quote=True)
+
+
+def read_json(path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except FileNotFoundError:
+    except (OSError, json.JSONDecodeError):
         return default
 
 
-def esc(value) -> str:
-    return html.escape(str(value), quote=True)
-
-
-def ensure_build_deps() -> None:
+def ensure_build_deps():
     try:
         import pymupdf  # noqa: F401
         import PIL  # noqa: F401
@@ -109,17 +118,14 @@ def ensure_build_deps() -> None:
     except ImportError:
         pass
     try:
-        subprocess.run(
-            [sys.executable, "-m", "pip", "install", "--quiet", "pymupdf", "Pillow"],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-    except Exception as dep_error:
-        print(f"Зависимости сборки не установлены ({dep_error}); вырезки пропустим.")
+        import subprocess
+        import sys
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pymupdf", "pillow"], check=True)
+    except Exception as deps_err:
+        print(f"Вырезки: не удалось установить зависимости ({deps_err})")
 
 
-def page(title: str, description: str, body: str, canonical: str) -> str:
+def page(title, description, body, canonical):
     verification = (
         '<meta name="yandex-verification" content="bba4b88a5064b4c5" />'
         '<meta name="google-site-verification" content="J0s8G6qbdagPqH50DdB3fyLkryVI2HG400o5mLHJbrE">'
@@ -139,8 +145,7 @@ def page(title: str, description: str, body: str, canonical: str) -> str:
 <link rel="icon" type="image/svg+xml" href="/oshibkikotla/favicon.svg">
 {verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">
-<script type="application/ld+json">{schema}</script>
+<link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n<script type="application/ld+json">{schema}</script>
 <link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=9">
 {YANDEX_METRIKA}
 </head><body>
