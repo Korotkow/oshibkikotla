@@ -39,6 +39,8 @@ MANUALS = {
     "ferroli": "https://service.ferroli.ru/files/12983",
     "ariston": "https://www.c-o-k.ru/library/instructions/ariston/gazovie-nastennie-kotly/20264/67444.pdf",
     "protherm": "https://www.c-o-k.ru/library/instructions/protherm/gazovie-nastennie-kotly/17892/62215.pdf",
+    "vaillant-tec": "https://image.stoking.ru/uploads/image/kotly-dlya-otopleniya/gazovye-kotly/vaillant/turbotec/10015249/rukovodsvto.pdf",
+    "vaillant-ecotec": "https://thermomir.ru/files/it/2174_5749.pdf",
 }
 
 # Вырезки официальных руководств: slug -> (марка, страница PDF, x0, y0, x1, y1), координаты в пунктах страницы.
@@ -63,6 +65,11 @@ EXCERPT_DEFS = {
     "clasevo-108": ("ariston", 30, 26, 307, 300, 454),
     "panther-f20": ("protherm", 9, 35, 161, 560, 272),
     "panther-f22": ("protherm", 9, 35, 271, 560, 527),
+    "turbotec-f22": ("vaillant-tec", 20, 35, 145, 415, 187),
+    "turbotec-f28": ("vaillant-tec", 20, 35, 186, 415, 292),
+    "turbotec-f33": ("vaillant-tec", 20, 35, 289, 415, 357),
+    "atmotec-f36": ("vaillant-tec", 20, 35, 354, 415, 437),
+    "ecotec-f75": ("vaillant-ecotec", 13, 345, 530, 575, 765),
 }
 
 FAVICON_SVG = (
@@ -142,6 +149,10 @@ def page(title, description, body, canonical):
 </head><body>
 <header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><span>Справочник неисправностей</span></header>
 <main>{body}</main>
+<aside class="promo">
+<div class="promo-head">Нужен программист?</div>
+<p>Константин Коротков — разработка сайтов и веб-приложений, интеграции ИИ, автоматизация Excel/1С, SEO и продвижение. Портфолио и заказы: <a href="https://ipkorotkov.online/">ipkorotkov.online</a></p>
+</aside>
 <footer>Справочник ошибок газовых котлов · Всегда сверяйте код с руководством конкретной модели</footer>
 </body></html>"""
 
@@ -210,7 +221,7 @@ def main():
     (SITE / "proizvoditeli").mkdir()
     (SITE / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     errors_data = read_json(ROOT / "data" / "errors.json", {"errors": []})
-    for extra_name in ("errors_extra_2026-12-06a.json", "errors_extra_2026-12-06b.json", "errors_extra_2026-12-06c.json"):
+    for extra_name in ("errors_extra_2026-12-06a.json", "errors_extra_2026-12-06b.json", "errors_extra_2026-12-06c.json", "errors_extra_2026-12-06d.json"):
         extra = read_json(ROOT / "data" / extra_name, {"errors": []})
         existing_slugs = {e.get("slug") for e in errors_data.get("errors", [])}
         for extra_error in extra.get("errors", []):
@@ -247,6 +258,9 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 .excerpt{margin:24px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px}
 .excerpt img{width:100%;height:auto;border:1px solid #e5e5e5;border-radius:6px}
 .excerpt figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+.promo{max-width:1080px;margin:40px auto 0;padding:18px 22px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel)}
+.promo-head{font-weight:750;font-size:15px;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.promo p{margin:0;color:#c9d1d9;font-size:15px}
 """
     (SITE / "assets" / "style.css").write_text(css, encoding="utf-8")
 
