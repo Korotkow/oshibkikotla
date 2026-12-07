@@ -30,6 +30,8 @@ COVERS = {
     "ferroli": "Ferroli DIVAtech D",
     "ariston": "Ariston CLAS EVO",
     "protherm": "Protherm Panther",
+    "vaillant-tec": "Vaillant turboTEC / atmoTEC",
+    "vaillant-ecotec": "Vaillant ecoTEC",
 }
 
 MANUALS = {
@@ -68,8 +70,8 @@ EXCERPT_DEFS = {
     "turbotec-f22": ("vaillant-tec", 20, 35, 145, 415, 187),
     "turbotec-f28": ("vaillant-tec", 20, 35, 186, 415, 292),
     "turbotec-f33": ("vaillant-tec", 20, 35, 289, 415, 357),
-    "atmotec-f36": ("vaillant-tec", 20, 35, 354, 415, 437),
-    "ecotec-f75": ("vaillant-ecotec", 13, 345, 530, 575, 765),
+    "atmotec-f36": ("vaillant-tec", 20, 35, 340, 415, 403),
+    "ecotec-f75": ("vaillant-ecotec", 13, 295, 555, 580, 758),
 }
 
 FAVICON_SVG = (
@@ -345,11 +347,12 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
                 f'<figure class="excerpt"><img src="/oshibkikotla/assets/excerpts/{slug}.webp" alt="Фрагмент официального руководства: ошибка {code}" loading="lazy">'
                 f'<figcaption>Фрагмент официального руководства ({brand}, стр. {exc_pg}) — сверяйте с вашей моделью.</figcaption></figure>'
             )
-        if brand_slug in COVERS:
+        cover_key = "vaillant-ecotec" if slug.startswith("ecotec") else brand_slug
+        if cover_key in COVERS:
             extra_html += (
                 '<div class="verifybox">&#9888;&#65039; <strong>Обязательно сверьте!</strong> Один и тот же код у разных серий означает разные неисправности. '
                 "Сверьте название модели своего котла с обложкой руководства ниже и откройте свою инструкцию, прежде чем выполнять действия.</div>"
-                f'<figure class="cover"><img src="/oshibkikotla/assets/covers/{brand_slug}.webp" alt="Обложка руководства {brand} {model}" loading="lazy"><figcaption>Титульная страница руководства, по которому сверена карточка: {brand} {model}. Сверьте вашу модель.</figcaption></figure>'
+                f'<figure class="cover"><img src="/oshibkikotla/assets/covers/{cover_key}.webp" alt="Обложка руководства {brand} {model}" loading="lazy"><figcaption>Титульная страница руководства, по которому сверена карточка: {brand} {model}. Сверьте вашу модель.</figcaption></figure>'
             )
         body = f"""
 <p class="muted"><a href="/oshibkikotla/">Главная</a> / <a href="/oshibkikotla/{brand_slug}/">{brand}</a> / {model}</p>
