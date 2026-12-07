@@ -144,7 +144,7 @@ def page(title, description, body, canonical):
 {verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n<script type="application/ld+json">{schema}</script>
-<link rel="stylesheet" href="/oshibkikotla/assets/style.css">
+<link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=8">
 {YANDEX_METRIKA}
 </head><body>
 <header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><span>Справочник неисправностей</span></header>
