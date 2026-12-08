@@ -149,7 +149,7 @@ def page(title, description, body, canonical):
 <link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=14">
 {YANDEX_METRIKA}
 </head><body>
-<header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><span class="top-note">Справочник неисправностей</span><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><a class="promo-link" data-href="https://ipkorotkov.online/"><img src="/oshibkikotla/assets/promo.webp" alt="" loading="lazy"><span>Услуги программиста</span></a></header>
+<header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><span class="top-note">Справочник неисправностей</span><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><a class="promo-link" data-href="https://ipkorotkov.online/" rel="nofollow noopener"><img src="/oshibkikotla/assets/promo.webp" alt="" loading="lazy"><span>Услуги программиста</span></a></header>
 <main>{body}</main>
 <footer>Справочник ошибок газовых котлов · Всегда сверяйте код с руководством конкретной модели</footer>
 <script>document.querySelectorAll(".promo-link").forEach(function(a){{a.href=a.getAttribute("data-href");a.rel="nofollow noopener"}});</script>
