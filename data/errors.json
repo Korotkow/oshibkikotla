@@ -11,7 +11,8 @@
       "user_action": "Пользовательская инструкция допускает однократный сброс кнопкой более 2 секунд. Если ошибка появляется снова, следует обратиться в обслуживающую организацию. Не разбирайте газовую арматуру и не проверяйте соединения самостоятельно.",
       "source_url": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
       "source_name": "BAXI LUNA-3 — руководство, раздел 9",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "luna3-e02",
@@ -23,7 +24,8 @@
       "user_action": "Руководство допускает сброс кнопкой более 2 секунд; при повторном срабатывании требуется обслуживающая организация. Не пытайтесь обходить защиту или продолжать эксплуатацию при повторном перегреве.",
       "source_url": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
       "source_name": "BAXI LUNA-3 — руководство, раздел 9",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "luna3-e03",
@@ -35,7 +37,8 @@
       "user_action": "В руководстве указано обращение в обслуживающую организацию. Не разбирайте дымоход, вентилятор и элементы контроля тяги самостоятельно.",
       "source_url": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
       "source_name": "BAXI LUNA-3 — руководство, раздел 9",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "luna3-e04",
@@ -47,7 +50,8 @@
       "user_action": "Руководство относит эту неисправность к обращению в обслуживающую организацию. Не пытайтесь регулировать горелку или газовый клапан самостоятельно.",
       "source_url": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
       "source_name": "BAXI LUNA-3 — руководство, раздел 9",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "luna3-e05",
@@ -59,7 +63,8 @@
       "user_action": "В руководстве предписано обратиться в обслуживающую организацию. Проверка датчика и его электрической цепи относится к сервисным работам.",
       "source_url": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
       "source_name": "BAXI LUNA-3 — руководство, раздел 9",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "luna3-e06",
@@ -71,7 +76,8 @@
       "user_action": "В руководстве предписано обратиться в обслуживающую организацию. Не вскрывайте корпус котла для проверки датчика.",
       "source_url": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
       "source_name": "BAXI LUNA-3 — руководство, раздел 9",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "luna3-e10",
@@ -83,7 +89,8 @@
       "user_action": "Проверьте показания манометра и сравните их с нормой, указанной в руководстве именно вашей модели. Если давление нормальное или ошибка сохраняется после штатного заполнения системы по инструкции, обратитесь в сервис.",
       "source_url": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
       "source_name": "BAXI LUNA-3 — руководство, разделы 5 и 9",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "luna3-e11",
@@ -95,7 +102,8 @@
       "user_action": "Руководство предписывает обратиться в обслуживающую организацию. Не обходите термостат и не меняйте настройки защиты.",
       "source_url": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
       "source_name": "BAXI LUNA-3 — руководство, раздел 9",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "luna3-e25",
@@ -107,7 +115,8 @@
       "user_action": "Руководство предписывает обратиться в обслуживающую организацию. При повторном перегреве не продолжайте многократные перезапуски.",
       "source_url": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
       "source_name": "BAXI LUNA-3 — руководство, раздел 9",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "luna3-e35",
@@ -119,7 +128,8 @@
       "user_action": "Допускается сброс кнопкой более 2 секунд; при повторном срабатывании следует обратиться в обслуживающую организацию. Не вмешивайтесь в систему розжига.",
       "source_url": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
       "source_name": "BAXI LUNA-3 — руководство, раздел 9",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e01",
@@ -131,7 +141,8 @@
       "user_action": "Если на дисплее присутствует символ R, удерживайте кнопку сброса не менее 2 секунд согласно руководству. Если неисправность не устраняется, обратитесь в авторизованный сервисный центр. Не проверяйте газовый клапан и электроды самостоятельно.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e02",
@@ -143,7 +154,8 @@
       "user_action": "При наличии символа R руководство допускает удержание кнопки сброса не менее 2 секунд. Если ошибка не устраняется или возвращается, обратитесь в авторизованный сервисный центр; не обходите термостат.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e03",
@@ -155,7 +167,8 @@
       "user_action": "Руководство рекомендует обратиться в авторизованный сервисный центр. Настройка параметров платы не является пользовательской процедурой.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e04",
@@ -167,7 +180,8 @@
       "user_action": "Руководство допускает штатный сброс кнопкой R при соответствующей индикации. Если код появляется снова, обратитесь в авторизованный сервисный центр. Не регулируйте газовую арматуру.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e05",
@@ -179,7 +193,8 @@
       "user_action": "Руководство предписывает обратиться в авторизованный сервисный центр. Проверка датчика и проводки требует сервисной диагностики.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e06",
@@ -191,7 +206,8 @@
       "user_action": "Руководство предписывает обратиться в авторизованный сервисный центр. Не вскрывайте корпус котла для самостоятельной проверки датчика.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e07",
@@ -203,7 +219,8 @@
       "user_action": "Руководство допускает сброс штатной кнопкой R при соответствующей индикации. Если код возвращается, обратитесь в авторизованный сервисный центр.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e08",
@@ -215,7 +232,8 @@
       "user_action": "Руководство предписывает обратиться в авторизованный сервисный центр. Электрические проверки и ремонт платы должен выполнять специалист.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e09",
@@ -227,7 +245,8 @@
       "user_action": "Руководство предписывает обратиться в авторизованный сервисный центр. Не вскрывайте котёл и не вмешивайтесь в газовый клапан.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e10",
@@ -239,7 +258,8 @@
       "user_action": "Сверьте показания давления с диапазоном, указанным в инструкции. Если давление ниже нормы, действуйте только по пользовательскому разделу заполнения системы; если ошибка остаётся — обратитесь в сервис. Не разбирайте прессостат.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e22",
@@ -251,7 +271,8 @@
       "user_action": "Дождитесь стабилизации электропитания. Если ошибка не исчезает, обратитесь в авторизованный сервисный центр; не вскрывайте электрическую часть котла.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e25",
@@ -263,7 +284,8 @@
       "user_action": "Руководство допускает штатный сброс кнопкой R при соответствующей индикации. Если ошибка повторяется, обратитесь в авторизованный сервисный центр. Не разбирайте насос самостоятельно.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e26",
@@ -275,7 +297,8 @@
       "user_action": "Если ошибка не устраняется, обратитесь в авторизованный сервисный центр. Не пытайтесь обходить защиту от перегрева.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e27",
@@ -287,7 +310,8 @@
       "user_action": "Руководство допускает штатный сброс кнопкой R при соответствующей индикации. При повторном появлении кода обратитесь в сервис; не вскрывайте корпус.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "main5-e35",
@@ -299,7 +323,8 @@
       "user_action": "Если код повторяется, обратитесь в авторизованный сервисный центр. Не вмешивайтесь в электрод контроля пламени и газовую автоматику.",
       "source_url": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
       "source_name": "BAXI MAIN 5 — руководство, раздел 7",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-ind8-blok-gaza",
@@ -311,7 +336,8 @@
       "user_action": "Руководство допускает восстановление работы кратковременным переводом переключателя режимов в положение «сброс». При неоднократном срабатывании этого предохранительного устройства необходимо обратиться в обслуживающую организацию. Не проверяйте газовую арматуру и подачу газа самостоятельно.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 10 (индикация неисправностей)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-ind10-ind8-datchik-tyagi",
@@ -323,7 +349,8 @@
       "user_action": "После устранения причин блокировки руководство допускает восстановление работы кратковременным переводом переключателя режимов в положение «сброс». Не разбирайте дымоход и не проверяйте тягу самостоятельно. При неоднократном срабатывании обратитесь в обслуживающую организацию.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 10 (индикация неисправностей)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-ind9-ind8-peregrev",
@@ -335,7 +362,8 @@
       "user_action": "Перед сбросом дождитесь снижения температуры на подаче котла не менее чем на 20 °С, затем кратковременно переведите переключатель режимов в положение «сброс», как разрешает руководство. При неоднократном срабатывании обратитесь в обслуживающую организацию. Отключать термостат перегрева запрещено.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, разделы 10 и 17 (предохранительные устройства)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-qaa73-10",
@@ -347,7 +375,8 @@
       "user_action": "Самостоятельное устранение руководством не предусмотрено — обратитесь в обслуживающую организацию. Не вскрывайте котёл и регулятор для проверки датчика.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 11 (таблица неисправностей регулятора QAA 73)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-qaa73-20",
@@ -359,7 +388,8 @@
       "user_action": "Самостоятельное устранение руководством не предусмотрено — обратитесь в обслуживающую организацию. Проверка датчика и его цепи относится к сервисным работам.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 11 (таблица неисправностей регулятора QAA 73)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-qaa73-50",
@@ -371,7 +401,8 @@
       "user_action": "Самостоятельное устранение руководством не предусмотрено — обратитесь в обслуживающую организацию. Не вскрывайте корпус котла для проверки датчика.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 11 (таблица неисправностей регулятора QAA 73)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-qaa73-60",
@@ -383,7 +414,8 @@
       "user_action": "Самостоятельное устранение руководством не предусмотрено — обратитесь в обслуживающую организацию.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 11 (таблица неисправностей регулятора QAA 73)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-qaa73-110",
@@ -395,7 +427,8 @@
       "user_action": "Перед сбросом дождитесь снижения температуры на подаче котла не менее чем на 20 °С, затем кратковременно переведите переключатель режимов в положение «сброс», как разрешает руководство. При неоднократном срабатывании обратитесь в обслуживающую организацию. Отключать термостат перегрева запрещено.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 11 (таблица неисправностей регулятора QAA 73) и раздел 10",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-qaa73-133",
@@ -407,7 +440,8 @@
       "user_action": "Руководство допускает восстановление работы кратковременным переводом переключателя режимов в положение «сброс». При неоднократном срабатывании обратитесь в обслуживающую организацию. Не проверяйте газовую арматуру самостоятельно.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 11 (таблица неисправностей регулятора QAA 73) и раздел 10",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-qaa73-151",
@@ -419,7 +453,8 @@
       "user_action": "Руководство прямо разрешает кратковременное выключение котла на 10 секунд. Если неисправность сохраняется, обратитесь в обслуживающую организацию. Не вскрывайте котёл и не вмешивайтесь в электронную плату.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 11 (таблица неисправностей регулятора QAA 73)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-qaa73-160",
@@ -431,7 +466,8 @@
       "user_action": "Самостоятельное устранение руководством не предусмотрено — обратитесь в обслуживающую организацию. Не разбирайте вентилятор и дымоотводящие пути.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 11 (таблица неисправностей регулятора QAA 73)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-qaa73-162",
@@ -443,7 +479,8 @@
       "user_action": "Самостоятельное устранение руководством не предусмотрено — обратитесь в обслуживающую организацию. Не разбирайте дымоход и не перемыкайте прессостат.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 11 (таблица неисправностей регулятора QAA 73)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "slim2-qaa73-164",
@@ -455,7 +492,8 @@
       "user_action": "Самостоятельное устранение руководством не предусмотрено — обратитесь в обслуживающую организацию. Не разбирайте прессостат.",
       "source_url": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
       "source_name": "BAXI SLIM 2.230 i / 2.300 i / 2.300 Fi — руководство, раздел 11 (таблица неисправностей регулятора QAA 73)",
-      "verified": true
+      "verified": true,
+      "verified_at": "2026-12-08"
     },
     {
       "slug": "debora-e1",
