@@ -146,12 +146,12 @@ def page(title, description, body, canonical):
 {verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n<script type="application/ld+json">{schema}</script>
-<link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=12">
+<link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=13">
 {YANDEX_METRIKA}
 </head><body>
 <header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><span class="top-note">Справочник неисправностей</span><a class="promo-link" data-href="https://ipkorotkov.online/"><img src="/oshibkikotla/assets/promo.webp" alt="" loading="lazy"><span>Услуги программиста</span></a></header>
 <main>{body}</main>
-<footer><span>Справочник ошибок газовых котлов</span><span class="foot-note">Всегда сверяйте код с руководством конкретной модели</span></footer>
+<footer>Справочник ошибок газовых котлов · Всегда сверяйте код с руководством конкретной модели</footer>
 <script>document.querySelectorAll(".promo-link").forEach(function(a){{a.href=a.getAttribute("data-href");a.rel="nofollow noopener"}});</script>
 </body></html>"""
 
@@ -250,7 +250,7 @@ p{color:#c9d1d9}.lead{font-size:19px;max-width:850px;color:#c9d1d9}
 .card:hover{border-color:var(--accent)}.card strong{display:block;font-size:18px;margin-bottom:6px}.muted,small{color:var(--muted)}
 a{color:var(--accent)}.notice{padding:18px 20px;border-left:3px solid var(--accent);background:var(--panel);border-radius:8px;margin:28px 0}
 table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}th{background:var(--panel)}
-footer{border-top:1px solid var(--line);padding:24px max(22px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:600px){main{padding-top:36px}table{font-size:14px}}
 
 .quotebox{padding:18px 20px;border-left:4px solid var(--accent);background:var(--panel);border-radius:8px;margin:28px 0}
@@ -268,7 +268,7 @@ footer{border-top:1px solid var(--line);padding:24px max(22px,calc((100% - 1080p
 .promo-link{display:flex;align-items:center;gap:8px;color:var(--accent);text-decoration:none;font-weight:650;font-size:15px;white-space:nowrap;cursor:pointer}
 .promo-link img{width:34px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none}
 .promo-link:hover span{text-decoration:underline}
-@media(max-width:700px){.top{flex-wrap:wrap;align-items:center;gap:10px 14px}.top-nav{order:3;flex:0 0 100%}.promo-link{margin-left:auto}.promo-link span{font-size:14px}footer{flex-direction:column;gap:6px}}
+@media(max-width:700px){.top{flex-wrap:wrap;align-items:center;gap:10px 14px}.top-nav{order:3;flex:0 0 100%}.promo-link{margin-left:auto}.promo-link span{font-size:14px}}
 """
     (SITE / "assets" / "style.css").write_text(css, encoding="utf-8")
 
