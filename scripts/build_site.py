@@ -146,7 +146,7 @@ def page(title, description, body, canonical):
 {verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n<script type="application/ld+json">{schema}</script>
-<link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=13">
+<link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=14">
 {YANDEX_METRIKA}
 </head><body>
 <header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><span class="top-note">Справочник неисправностей</span><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><a class="promo-link" data-href="https://ipkorotkov.online/"><img src="/oshibkikotla/assets/promo.webp" alt="" loading="lazy"><span>Услуги программиста</span></a></header>
@@ -268,7 +268,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 .promo-link{display:flex;align-items:center;gap:8px;color:var(--accent);text-decoration:none;font-weight:650;font-size:15px;white-space:nowrap;cursor:pointer}
 .promo-link img{width:34px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none}
 .promo-link:hover span{text-decoration:underline}
-@media(max-width:700px){.top{flex-wrap:wrap;align-items:center;gap:10px 14px}.top-nav{order:3;flex:0 0 100%}.promo-link{margin-left:auto}.promo-link span{font-size:14px}}
+@media(max-width:700px){.top{flex-wrap:wrap;align-items:center;gap:10px 14px}.promo-link{margin-left:auto;order:4}.promo-link span{font-size:14px}}
 """
     (SITE / "assets" / "style.css").write_text(css, encoding="utf-8")
 
