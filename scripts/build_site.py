@@ -149,7 +149,7 @@ def page(title, description, body, canonical):
 <link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=13">
 {YANDEX_METRIKA}
 </head><body>
-<header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><span class="top-note">Справочник неисправностей</span><a class="promo-link" data-href="https://ipkorotkov.online/"><img src="/oshibkikotla/assets/promo.webp" alt="" loading="lazy"><span>Услуги программиста</span></a></header>
+<header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><span class="top-note">Справочник неисправностей</span><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><a class="promo-link" data-href="https://ipkorotkov.online/"><img src="/oshibkikotla/assets/promo.webp" alt="" loading="lazy"><span>Услуги программиста</span></a></header>
 <main>{body}</main>
 <footer>Справочник ошибок газовых котлов · Всегда сверяйте код с руководством конкретной модели</footer>
 <script>document.querySelectorAll(".promo-link").forEach(function(a){{a.href=a.getAttribute("data-href");a.rel="nofollow noopener"}});</script>
@@ -284,7 +284,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
     home_body = f"""
 <p class="muted">Коды ошибок · причины неисправностей · диагностика</p>
 <h1>Ошибки газовых котлов: справочник кодов и неисправностей</h1>
-<p class="lead">Расшифровки кодов ошибок газовых котлов с привязкой к серии оборудования и официальным руководствам производителя.</p>
+<p class="lead">Расшифровки кодов ошибок газовых котлов с привязкой к серии оборудования и официальным руководству производителя.</p>
 <div class="notice"><strong>Важно:</strong> один и тот же код у разных серий может означать разные неисправности. Уточняйте точную модель. Не разбирайте газовую арматуру, автоматику безопасности и дымоход самостоятельно.</div>
 <h2>Выберите производителя</h2><div class="grid">{brand_cards}</div>
 <h2>Как пользоваться справочником</h2>
@@ -380,3 +380,4 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 
 if __name__ == "__main__":
     main()
+
