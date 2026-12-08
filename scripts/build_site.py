@@ -32,6 +32,9 @@ COVERS = {
     "protherm": "Protherm Panther",
     "vaillant-tec": "Vaillant turboTEC / atmoTEC",
     "vaillant-ecotec": "Vaillant ecoTEC",
+    "baxi-luna3": "Baxi LUNA-3",
+    "baxi-main5": "Baxi MAIN 5",
+    "baxi-slim2": "Baxi SLIM 2.230 i / 2.300 i / 2.300 Fi",
 }
 
 MANUALS = {
@@ -43,6 +46,9 @@ MANUALS = {
     "protherm": "https://www.c-o-k.ru/library/instructions/protherm/gazovie-nastennie-kotly/17892/62215.pdf",
     "vaillant-tec": "https://image.stoking.ru/uploads/image/kotly-dlya-otopleniya/gazovye-kotly/vaillant/turbotec/10015249/rukovodsvto.pdf",
     "vaillant-ecotec": "https://thermomir.ru/files/it/2174_5749.pdf",
+    "baxi-luna3": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
+    "baxi-main5": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
+    "baxi-slim2": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
 }
 
 # Вырезки официальных руководств: slug -> (марка, страница PDF, x0, y0, x1, y1), координаты в пунктах страницы.
@@ -72,6 +78,44 @@ EXCERPT_DEFS = {
     "turbotec-f33": ("vaillant-tec", 20, 35, 289, 415, 357),
     "atmotec-f36": ("vaillant-tec", 20, 35, 340, 415, 403),
     "ecotec-f75": ("vaillant-ecotec", 13, 295, 555, 580, 758),
+    "luna3-e01": ("baxi-luna3", 8, 35, 256.1, 560, 277.2),
+    "luna3-e02": ("baxi-luna3", 8, 35, 290.4, 560, 311.5),
+    "luna3-e03": ("baxi-luna3", 8, 35, 319.2, 560, 340.3),
+    "luna3-e04": ("baxi-luna3", 8, 35, 337.9, 560, 358.9),
+    "luna3-e05": ("baxi-luna3", 8, 35, 351.7, 560, 372.7),
+    "luna3-e06": ("baxi-luna3", 8, 35, 365.5, 560, 386.6),
+    "luna3-e10": ("baxi-luna3", 8, 35, 388.9, 560, 410.0),
+    "luna3-e11": ("baxi-luna3", 8, 35, 417.1, 560, 438.2),
+    "luna3-e25": ("baxi-luna3", 8, 35, 440.6, 560, 461.6),
+    "luna3-e35": ("baxi-luna3", 8, 35, 469.5, 560, 490.5),
+    "main5-e01": ("baxi-main5", 7, 35, 131.6, 560, 154.3),
+    "main5-e02": ("baxi-main5", 7, 35, 145.8, 560, 168.5),
+    "main5-e03": ("baxi-main5", 7, 35, 160.0, 560, 182.7),
+    "main5-e04": ("baxi-main5", 7, 35, 176.4, 560, 199.0),
+    "main5-e05": ("baxi-main5", 7, 35, 194.9, 560, 217.6),
+    "main5-e06": ("baxi-main5", 7, 35, 211.3, 560, 233.9),
+    "main5-e07": ("baxi-main5", 7, 35, 225.5, 560, 248.1),
+    "main5-e08": ("baxi-main5", 7, 35, 239.7, 560, 262.3),
+    "main5-e09": ("baxi-main5", 7, 35, 256.0, 560, 278.7),
+    "main5-e10": ("baxi-main5", 7, 35, 278.1, 560, 300.7),
+    "main5-e22": ("baxi-main5", 7, 35, 303.6, 560, 326.2),
+    "main5-e25": ("baxi-main5", 7, 35, 325.6, 560, 348.3),
+    "main5-e26": ("baxi-main5", 7, 35, 346.6, 560, 369.3),
+    "main5-e27": ("baxi-main5", 7, 35, 367.6, 560, 390.3),
+    "main5-e35": ("baxi-main5", 7, 35, 386.2, 560, 408.8),
+    "slim2-ind10-ind8-datchik-tyagi": ("baxi-slim2", 9, 35, 343.7, 560, 577.9),
+    "slim2-ind9-ind8-peregrev": ("baxi-slim2", 9, 35, 411.5, 560, 524.5),
+    "slim2-ind8-blok-gaza": ("baxi-slim2", 9, 35, 525.1, 560, 666.4),
+    "slim2-qaa73-10": ("baxi-slim2", 27, 60, 443.6, 560, 454.9),
+    "slim2-qaa73-20": ("baxi-slim2", 27, 60, 454.4, 560, 465.8),
+    "slim2-qaa73-50": ("baxi-slim2", 27, 60, 465.3, 560, 476.6),
+    "slim2-qaa73-60": ("baxi-slim2", 27, 60, 476.1, 560, 487.5),
+    "slim2-qaa73-110": ("baxi-slim2", 27, 60, 487.0, 560, 498.3),
+    "slim2-qaa73-133": ("baxi-slim2", 27, 60, 497.8, 560, 509.1),
+    "slim2-qaa73-151": ("baxi-slim2", 27, 60, 508.6, 560, 528.3),
+    "slim2-qaa73-160": ("baxi-slim2", 27, 60, 527.8, 560, 539.2),
+    "slim2-qaa73-162": ("baxi-slim2", 27, 60, 538.7, 560, 550.1),
+    "slim2-qaa73-164": ("baxi-slim2", 27, 60, 549.6, 560, 563.8),
 }
 
 FAVICON_SVG = (
@@ -345,6 +389,8 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
                 f'<figcaption>Фрагмент официального руководства ({brand}, стр. {exc_pg}) — сверяйте с вашей моделью.</figcaption></figure>'
             )
         cover_key = "vaillant-ecotec" if slug.startswith("ecotec") else ("vaillant-tec" if brand_slug == "vaillant" else brand_slug)
+        if brand_slug == "baxi":
+            cover_key = "baxi-luna3" if slug.startswith("luna3") else ("baxi-main5" if slug.startswith("main5") else "baxi-slim2")
         if cover_key in COVERS:
             extra_html += (
                 '<div class="verifybox">&#9888;&#65039; <strong>Обязательно сверьте!</strong> Один и тот же код у разных серий означает разные неисправности. '
