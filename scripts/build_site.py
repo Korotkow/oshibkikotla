@@ -267,6 +267,44 @@ def main():
             excerpts_dst.joinpath(slug_key + ".webp").write_bytes(blob)
             done += 1
         print(f"Вырезки: сгенерировано {done}/{len(EXCERPT_DEFS)}")
+        import struct as _struct
+        covers_out = SITE / "assets" / "covers"
+        for manual_key in sorted(MANUALS):
+            cover_dest = covers_out / (manual_key + ".webp")
+            if cover_dest.exists():
+                cdata = cover_dest.read_bytes()
+                try:
+                    criff = _struct.unpack("<I", cdata[4:8])[0] if cdata[:4] == b"RIFF" else -1
+                except Exception:
+                    criff = -1
+                if criff == len(cdata) - 8 and len(cdata) > 500:
+                    continue
+                print(f"Обложка {manual_key}: файл в репозитории повреждён, перегенерируем")
+                cover_dest.unlink()
+            pdf_file = pdf_files.get(manual_key)
+            if pdf_file is None:
+                continue
+            try:
+                cdoc = fitz.open(pdf_file)
+                cpage = cdoc[0]
+                cscale = 480.0 / cpage.rect.width
+                cpix = cpage.get_pixmap(matrix=fitz.Matrix(cscale, cscale), alpha=False)
+                cblob = None
+                try:
+                    from PIL import Image as _CoverImage
+                    import io as _CoverIo
+                    cimg = _CoverImage.frombytes("RGB", (cpix.width, cpix.height), cpix.samples)
+                    cbuf = _CoverIo.BytesIO()
+                    cimg.save(cbuf, "WEBP", quality=75, method=6)
+                    cblob = cbuf.getvalue()
+                except ImportError:
+                    cblob = cpix.tobytes("png")
+                cdoc.close()
+                covers_out.mkdir(parents=True, exist_ok=True)
+                cover_dest.write_bytes(cblob)
+                print(f"Обложка {manual_key}: сгенерирована из руководства ({len(cblob)} байт)")
+            except Exception as cover_err:
+                print(f"Обложка {manual_key}: не сгенерирована ({cover_err})")
     (SITE / "kody-oshibok").mkdir()
     (SITE / "proizvoditeli").mkdir()
     (SITE / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
