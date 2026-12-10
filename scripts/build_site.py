@@ -29,6 +29,7 @@ COVERS = {
     "navien": "Navien Deluxe Coaxial",
     "ferroli": "Ferroli DIVAtech D",
     "ariston": "Ariston CLAS EVO",
+    "ariston-egis-plus": "Ariston EGIS PLUS 24 FF / CF",
     "protherm": "Protherm Panther",
     "vaillant-tec": "Vaillant turboTEC / atmoTEC",
     "vaillant-ecotec": "Vaillant ecoTEC",
@@ -43,6 +44,7 @@ MANUALS = {
     "navien": "https://termo-volga.ru/upload/iblock/d78/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%20USER%20MANUAL_Deluxe_Coaxial(10K-30K).pdf",
     "ferroli": "https://service.ferroli.ru/files/12983",
     "ariston": "https://www.c-o-k.ru/library/instructions/ariston/gazovie-nastennie-kotly/20264/67444.pdf",
+    "ariston-egis-plus": "https://teplo-polus.if.ua/instructions/Ariston/EGIS_PLUS_24.pdf",
     "protherm": "https://www.c-o-k.ru/library/instructions/protherm/gazovie-nastennie-kotly/17892/62215.pdf",
     "vaillant-tec": "https://image.stoking.ru/uploads/image/kotly-dlya-otopleniya/gazovye-kotly/vaillant/turbotec/10015249/rukovodsvto.pdf",
     "vaillant-ecotec": "https://thermomir.ru/files/it/2174_5749.pdf",
@@ -78,6 +80,7 @@ EXCERPT_DEFS = {
     "turbotec-f33": ("vaillant-tec", 20, 35, 289, 415, 357),
     "atmotec-f36": ("vaillant-tec", 20, 35, 340, 415, 403),
     "ecotec-f75": ("vaillant-ecotec", 13, 295, 555, 580, 758),
+    "egis-plus-108": ("ariston-egis-plus", 8, 35, 405, 350, 535),
     "luna3-e01": ("baxi-luna3", 8, 35, 256.1, 560, 277.2),
     "luna3-e02": ("baxi-luna3", 8, 35, 290.4, 560, 311.5),
     "luna3-e03": ("baxi-luna3", 8, 35, 319.2, 560, 340.3),
@@ -429,12 +432,23 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
         cover_key = "vaillant-ecotec" if slug.startswith("ecotec") else ("vaillant-tec" if brand_slug == "vaillant" else brand_slug)
         if brand_slug == "baxi":
             cover_key = "baxi-luna3" if slug.startswith("luna3") else ("baxi-main5" if slug.startswith("main5") else "baxi-slim2")
+        if slug == "egis-plus-108":
+            cover_key = "ariston-egis-plus"
         if cover_key in COVERS:
             extra_html += (
                 '<div class="verifybox">&#9888;&#65039; <strong>Обязательно сверьте!</strong> Один и тот же код у разных серий означает разные неисправности. '
                 "Сверьте название модели своего котла с обложкой руководства ниже и откройте свою инструкцию, прежде чем выполнять действия.</div>"
                 f'<figure class="cover"><img src="/oshibkikotla/assets/covers/{cover_key}.webp" alt="Обложка руководства {brand} {model}" loading="lazy"><figcaption>Титульная страница руководства, по которому сверена карточка: {brand} {model}. Сверьте вашу модель.</figcaption></figure>'
             )
+        related_html = ""
+        if e["slug"] == "egis-plus-108":
+            related_html = """
+<h2>Err 108, Fill 108 и ошибка 108: одно ли это?</h2>
+<p>В руководстве EGIS PLUS 24 используется обозначение <strong>Err/108</strong>. Запросы «Fill 108» и «котёл Ariston ошибка 108» относятся к поиску этой индикации, но не расширяют область применимости карточки: подтверждение сделано только для EGIS PLUS 24 FF.</p>
+<h2>Почему не указано одно универсальное давление</h2>
+<p>В том же руководстве на странице 5 для холодной системы указан диапазон 0,6–1,5 бар, а в описании защитной остановки на странице 7 — 1–1,5 бар. Мы не выбираем одно значение вместо другого. Перед подпиткой сверьтесь с экземпляром инструкции, поставленным именно с вашим котлом, либо обратитесь в сервис.</p>
+<p>У Ariston CLAS EVO есть отдельная карточка <a href="/oshibkikotla/kody-oshibok/clasevo-108.html">ошибка 108 на котлах CLAS EVO</a>. Её нельзя автоматически применять к EGIS PLUS 24.</p>
+"""
         body = f"""
 <p class="muted"><a href="/oshibkikotla/">Главная</a> / <a href="/oshibkikotla/{brand_slug}/">{brand}</a> / {model}</p>
 <h1>Ошибка {code} на котле {brand} {model}</h1>
@@ -442,6 +456,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 {extra_html}
 <h2>Что означает ошибка {code}</h2><p>{description}</p>
 <h2>Что может сделать пользователь</h2><p>{user_action}</p>
+{related_html}
 <table><tbody><tr><th>Производитель</th><td>{brand}</td></tr><tr><th>Серия</th><td>{model}</td></tr><tr><th>Код</th><td>{code}</td></tr><tr><th>Статус проверки</th><td>Сверено с руководством производителя</td></tr><tr><th>Дата проверки</th><td>{esc(e["verified_at"])}</td></tr></tbody></table>
 <h2>Официальный источник</h2><p><a href="{source_url}" rel="nofollow noopener">{source_name} (PDF)</a></p>
 <div class="notice">Не снимайте защитные блокировки, не регулируйте газовый клапан и не ремонтируйте электрические узлы самостоятельно. При повторной ошибке обратитесь в авторизованный сервис.</div>
