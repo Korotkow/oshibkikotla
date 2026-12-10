@@ -31,6 +31,7 @@ COVERS = {
     "ariston": "Ariston CLAS EVO",
     "ariston-egis-plus": "Ariston EGIS PLUS 24 FF / CF",
     "protherm": "Protherm Panther",
+    "protherm-gepard": "Protherm Gepard 23 MTV",
     "vaillant-tec": "Vaillant turboTEC / atmoTEC",
     "vaillant-ecotec": "Vaillant ecoTEC",
     "baxi-luna3": "Baxi LUNA-3",
@@ -46,6 +47,7 @@ MANUALS = {
     "ariston": "https://www.c-o-k.ru/library/instructions/ariston/gazovie-nastennie-kotly/20264/67444.pdf",
     "ariston-egis-plus": "https://teplo-polus.if.ua/instructions/Ariston/EGIS_PLUS_24.pdf",
     "protherm": "https://www.c-o-k.ru/library/instructions/protherm/gazovie-nastennie-kotly/17892/62215.pdf",
+    "protherm-gepard": "https://shop-protherm.ru/wa-data/public/shop/img/pdf/instr/gepard2015-user-manual-642613.pdf",
     "vaillant-tec": "https://image.stoking.ru/uploads/image/kotly-dlya-otopleniya/gazovye-kotly/vaillant/turbotec/10015249/rukovodsvto.pdf",
     "vaillant-ecotec": "https://thermomir.ru/files/it/2174_5749.pdf",
     "baxi-luna3": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
@@ -81,6 +83,7 @@ EXCERPT_DEFS = {
     "atmotec-f36": ("vaillant-tec", 20, 35, 340, 415, 403),
     "ecotec-f75": ("vaillant-ecotec", 13, 295, 555, 580, 758),
     "egis-plus-108": ("ariston-egis-plus", 8, 35, 405, 350, 535),
+    "gepard-f28": ("protherm-gepard", 18, 80, 180, 190, 295),
     "luna3-e01": ("baxi-luna3", 8, 35, 256.1, 560, 277.2),
     "luna3-e02": ("baxi-luna3", 8, 35, 290.4, 560, 311.5),
     "luna3-e03": ("baxi-luna3", 8, 35, 319.2, 560, 340.3),
@@ -216,6 +219,8 @@ def main():
                 covers_dst.joinpath(cover_file.name).write_bytes(base64.b64decode(cover_file.read_text(encoding="utf-8").strip()))
             except Exception as decode_error:
                 print(f"Обложка {cover_file.name}: не декодирована ({decode_error})")
+        for cover_svg in sorted(covers_src.glob("*.svg")):
+            covers_dst.joinpath(cover_svg.name).write_text(cover_svg.read_text(encoding="utf-8"), encoding="utf-8")
     promo_src = ROOT / "assets" / "promo"
     if promo_src.exists():
         for promo_file in sorted(promo_src.glob("*.b64")):
@@ -434,13 +439,23 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
             cover_key = "baxi-luna3" if slug.startswith("luna3") else ("baxi-main5" if slug.startswith("main5") else "baxi-slim2")
         if slug == "egis-plus-108":
             cover_key = "ariston-egis-plus"
+        if slug == "gepard-f28":
+            cover_key = "protherm-gepard"
         if cover_key in COVERS:
+            cover_ext = "svg" if cover_key == "protherm-gepard" else "webp"
             extra_html += (
                 '<div class="verifybox">&#9888;&#65039; <strong>Обязательно сверьте!</strong> Один и тот же код у разных серий означает разные неисправности. '
                 "Сверьте название модели своего котла с обложкой руководства ниже и откройте свою инструкцию, прежде чем выполнять действия.</div>"
-                f'<figure class="cover"><img src="/oshibkikotla/assets/covers/{cover_key}.webp" alt="Обложка руководства {brand} {model}" loading="lazy"><figcaption>Титульная страница руководства, по которому сверена карточка: {brand} {model}. Сверьте вашу модель.</figcaption></figure>'
+                f'<figure class="cover"><img src="/oshibkikotla/assets/covers/{cover_key}.{cover_ext}" alt="Иллюстрация к карточке {brand} {model}" loading="lazy"><figcaption>Иллюстрация серии {brand} {model}; это справочная обложка, не схема устройства.</figcaption></figure>'
             )
         related_html = ""
+        if e["slug"] == "gepard-f28":
+            related_html = """
+<h2>Что именно подтверждает руководство</h2>
+<p>В приложении C.2 F.28 описан как невозможность выполнить розжиг. Там же указано, что после трех неудачных попыток котел переходит в режим неисправности. Это не расшифровка конкретной детали и не основание самостоятельно разбирать котел.</p>
+<h2>Не переносите F.28 на другие модели Protherm</h2>
+<p>Эта карточка относится к Gepard 23 MTV (H-RU). Для других серий значение и разрешенные действия нужно сверять с их собственными руководствами. Например, на сайте отдельно представлены материалы по <a href="/oshibkikotla/kody-oshibok/panther-f20.html">Protherm Panther F.20</a> и <a href="/oshibkikotla/kody-oshibok/panther-f22.html">Protherm Panther F.22</a>; они не описывают ошибку F.28 на Gepard.</p>
+"""
         if e["slug"] == "egis-plus-108":
             related_html = """
 <h2>Err 108, Fill 108 и ошибка 108: одно ли это?</h2>

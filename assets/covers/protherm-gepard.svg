@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+<title id="t">Protherm Gepard 23 MTV — ошибка F.28</title>
+<desc id="d">Авторская справочная иллюстрация настенного газового котла и кода ошибки F.28.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1117"/><stop offset="1" stop-color="#182536"/></linearGradient><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#f0f3f5"/><stop offset="1" stop-color="#aeb9c4"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="940" cy="310" r="245" fill="#1e3a56" opacity=".55"/>
+<rect x="780" y="95" width="250" height="420" rx="26" fill="url(#panel)" stroke="#d7e0e8" stroke-width="8"/>
+<rect x="817" y="135" width="176" height="260" rx="10" fill="#dfe5e9" stroke="#8c9aa7" stroke-width="4"/>
+<rect x="842" y="326" width="126" height="42" rx="7" fill="#17212c"/>
+<rect x="858" y="336" width="94" height="22" rx="3" fill="#6ec7ff"/>
+<circle cx="858" cy="430" r="13" fill="#667788"/><circle cx="907" cy="430" r="13" fill="#667788"/><circle cx="956" cy="430" r="13" fill="#667788"/>
+<path d="M903 205c-25 34-33 48-33 68a34 34 0 0 0 68 0c0-20-10-37-35-68z" fill="#e58a45"/>
+<path d="M903 231c-12 17-17 26-17 38a17 17 0 0 0 34 0c0-12-5-21-17-38z" fill="#ffd28a"/>
+<text x="86" y="150" fill="#58a6ff" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="4">СПРАВОЧНИК ОШИБОК КОТЛОВ</text>
+<text x="86" y="238" fill="#f0f6fc" font-family="Arial,sans-serif" font-size="58" font-weight="700">Protherm Gepard</text>
+<text x="86" y="310" fill="#c9d1d9" font-family="Arial,sans-serif" font-size="34">23 MTV (H-RU)</text>
+<rect x="86" y="370" width="430" height="94" rx="14" fill="#1f3448" stroke="#58a6ff" stroke-width="2"/>
+<text x="112" y="433" fill="#ffffff" font-family="Arial,sans-serif" font-size="48" font-weight="700">ОШИБКА F.28</text>
+<text x="86" y="530" fill="#9da7b3" font-family="Arial,sans-serif" font-size="23">Не удаётся выполнить розжиг · по руководству Protherm</text>
+</svg>
