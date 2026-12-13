@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "purpose": "Общий append-only реестр тем для автоматизаций «Статьи об ошибках котлов» и «Новая статья — ошибки котлов». Не включать в публичный sitemap.",
+  "history": [
+    {
+      "task": "Новая статья — ошибки котлов",
+      "manufacturer": "Ariston",
+      "model": "EGIS PLUS 24 FF",
+      "topic": "Ошибка 108",
+      "title": "Ошибка 108 на котле Ariston EGIS PLUS 24 FF",
+      "slug": "egis-plus-108",
+      "url": "https://korotkow.github.io/oshibkikotla/kody-oshibok/egis-plus-108.html",
+      "source_pdf": "https://teplo-polus.if.ua/instructions/Ariston/EGIS_PLUS_24.pdf",
+      "source_document": "420010365400, ARISTON EGIS PLUS 24 FF / CF — RU-UCR",
+      "status": "published",
+      "recorded_from_commit": "4ed3e1a50b09fa3ab9834ded74daecfb4bb35d33",
+      "note": "Опубликованная кодовая карточка; не создавать повторно. Визуальный QA вырезки остаётся отдельной задачей."
+    },
+    {
+      "task": "Новая статья — ошибки котлов",
+      "manufacturer": "Protherm",
+      "model": "Gepard 23 MTV (H-RU)",
+      "topic": "Ошибка F.28",
+      "title": "Ошибка F.28 на Protherm Gepard 23 MTV",
+      "slug": "gepard-f28",
+      "url": "https://korotkow.github.io/oshibkikotla/kody-oshibok/gepard-f28.html",
+      "source_pdf": "https://shop-protherm.ru/wa-data/public/shop/img/pdf/instr/gepard2015-user-manual-642613.pdf",
+      "source_document": "0020196631_01, руководство Gepard, приложение C.2, стр. 18",
+      "status": "published",
+      "recorded_from_commit": "8a5fb89b66b70a5df0d19b4a85f43553fd5f6c79",
+      "note": "Опубликованная кодовая карточка; не создавать повторно. Визуальный QA вырезки остаётся отдельной задачей."
+    },
+    {
+      "task": "Статьи об ошибках котлов",
+      "manufacturer": "BAXI",
+      "model": "ECO-4s 10 F / 18 F / 24 / 24 F / 1.24 F",
+      "topic": "Обзор линейки ECO-4s и границ применимости руководств",
+      "title": "Ошибки котла BAXI ECO-4s: обзор серии и навигация по документации",
+      "slug": "baxi/eco-4s",
+      "url": "https://korotkow.github.io/oshibkikotla/baxi/eco-4s/",
+      "source_pdf": "https://baxi.ru/upload/iblock/890/eco-4s-kotly-_-instruktsiya.pdf",
+      "source_document": "7658828.02 - ru",
+      "status": "reserved",
+      "note": "Официальное руководство и отдельные варианты моделей подтверждены. До публикации требуется проверить полный документ, сделать тематическую обложку/фрагмент, подготовить страницу и выполнить полный build/deploy/HTTP/sitemap цикл."
+    },
+    {
+      "task": "Статьи об ошибках котлов",
+      "manufacturer": "Protherm",
+      "model": "Gepard 12/23 MOV/MTV",
+      "topic": "Обзор модельной линейки Gepard",
+      "title": "Ошибки котла Protherm Gepard",
+      "slug": "protherm/gepard",
+      "url": "https://korotkow.github.io/oshibkikotla/protherm/gepard/",
+      "source_pdf": "https://shop-protherm.ru/wa-data/public/shop/img/pdf/instr/gepard2015-user-manual-642613.pdf",
+      "source_document": "0020196631_00/01 — идентичность оригиналу производителя не подтверждена",
+      "status": "rejected",
+      "note": "Не публиковать обзор до подтверждения оригинального руководства производителя для точной старой модификации. Карточка F.28 не заменяет подтверждение всей линейки."
+    }
+  ]
+}
