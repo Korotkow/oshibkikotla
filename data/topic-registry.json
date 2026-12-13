@@ -55,6 +55,45 @@
       "source_document": "0020196631_00/01 — идентичность оригиналу производителя не подтверждена",
       "status": "rejected",
       "note": "Не публиковать обзор до подтверждения оригинального руководства производителя для точной старой модификации. Карточка F.28 не заменяет подтверждение всей линейки."
+    },
+    {
+      "task": "Новая статья — ошибки котлов",
+      "manufacturer": "Vaillant",
+      "model": "turboTEC pro/turboTEC plus; VUW RO 202/3-3 (0010003979), VUW RO 242/3-3 (0010003984), VUW RO 242/3-5 (0010003989), VU/VUW RO 282/3-5 (0010003982 / 0010003990), VU/VUW RO 322/3-5 (0010003981 / 0010003988)",
+      "topic": "Ошибка F.29 — turboTEC pro/plus, модификации RO",
+      "title": "Ошибка F.29 на Vaillant turboTEC pro/plus — только для подтверждённых модификаций RO",
+      "slug": "vaillant-turbotec-f29-ro",
+      "url": "https://korotkow.github.io/oshibkikotla/kody-oshibok/vaillant-turbotec-f29-ro.html",
+      "source_pdf": "https://www.vaillant.com/api/download/document/en/73672.pdf",
+      "source_document": "Vaillant, Instrucțiuni de instalare și de întreținere turboTEC plus/turboTEC pro, 0020044403_01, 02/2008; §9.1.3, табл. 9.4, печатная стр. 39; таблица применимости §1.3, стр. 3",
+      "status": "reserved",
+      "note": "Подлинный файл размещён на официальном домене Vaillant. В нём F.29 означает погасание пламени во время работы и неудачную следующую попытку розжига. Руководство на румынском языке и действует только для перечисленных моделей/артикулов RO. Частотность из списка Алисы: «f29» — 109; модельные фразы «vaillant turbotec pro» — 3198 и «turbotec plus» — 3511. Не расширять применимость на российские/другие региональные модификации. Публикация заблокирована до визуальной проверки оригинальной страницы и вырезки."
+    },
+    {
+      "task": "Новая статья — ошибки котлов",
+      "manufacturer": "Vaillant",
+      "model": "atmoTEC pro/plus, turboTEC pro/plus",
+      "topic": "Ошибка F.28 — дубль существующей карточки",
+      "title": "Существующая карточка Vaillant F.28",
+      "slug": "turbotec-f28",
+      "url": "https://korotkow.github.io/oshibkikotla/kody-oshibok/turbotec-f28.html",
+      "source_pdf": "https://image.stoking.ru/uploads/image/kotly-dlya-otopleniya/gazovye-kotly/vaillant/turbotec/10015249/rukovodsvto.pdf",
+      "source_document": "Существующая запись data/errors_extra_2026-12-06d.json; отдельная новая страница не требуется",
+      "status": "rejected",
+      "note": "Кандидат исключён как уже опубликованный/подготовленный slug turbotec-f28. Частотность из списка Алисы: «f28 vaillant ошибка» — 1408."
+    },
+    {
+      "task": "Новая статья — ошибки котлов",
+      "manufacturer": "Vaillant",
+      "model": "ecoTEC plus (VU/VUW)",
+      "topic": "Ошибка F.75 — ecoTEC вне целевой серии",
+      "title": "Существующая карточка Vaillant ecoTEC F.75",
+      "slug": "ecotec-f75",
+      "url": "https://korotkow.github.io/oshibkikotla/kody-oshibok/ecotec-f75.html",
+      "source_pdf": "https://thermomir.ru/files/it/2174_5749.pdf",
+      "source_document": "Существующая запись data/errors_extra_2026-12-06d.json",
+      "status": "rejected",
+      "note": "Не включать в turboTEC-задачу: это ecoTEC, который нельзя смешивать с turboTEC. Частотности из списка Алисы: «вайлант ошибка f75» — 894; «котел вайлант ошибка f75» — 605."
     }
   ]
 }
