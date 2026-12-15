@@ -40,8 +40,8 @@
       "url": "https://korotkow.github.io/oshibkikotla/baxi/eco-4s/",
       "source_pdf": "https://baxi.ru/upload/iblock/890/eco-4s-kotly-_-instruktsiya.pdf",
       "source_document": "7658828.02 - ru",
-      "status": "reserved",
-      "note": "Официальное руководство и отдельные варианты моделей подтверждены. До публикации требуется проверить полный документ, сделать тематическую обложку/фрагмент, подготовить страницу и выполнить полный build/deploy/HTTP/sitemap цикл."
+      "status": "prepared",
+      "note": "Полный раздел 10 официального руководства BAXI ECO 4S № 7658828.02-ru проверен: E01, E02, E03, E04, E05, E06, E10, E25/E26, E32, E35, E96, E97, E98. Подготовлена отдельная страница с ограничением моделей, фрагментом оригинальной таблицы и сопоставлением с ECO Four/Nova. Статус published — только после успешных build/deploy, HTTP 200 и проверки sitemap."
     },
     {
       "task": "Статьи об ошибках котлов",
