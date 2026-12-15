@@ -6,6 +6,7 @@ import json
 import urllib.request
 import shutil
 from pathlib import Path
+from build_series_pages import build_series_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -37,6 +38,7 @@ COVERS = {
     "baxi-luna3": "Baxi LUNA-3",
     "baxi-main5": "Baxi MAIN 5",
     "baxi-slim2": "Baxi SLIM 2.230 i / 2.300 i / 2.300 Fi",
+    "baxi-eco-nova": "BAXI ECO Nova 10F / 14F / 18F / 24F / 1.24F / 31F / 1.31F",
 }
 
 MANUALS = {
@@ -53,6 +55,7 @@ MANUALS = {
     "baxi-luna3": "https://baxi.ru/upload/iblock/5a9/b963yehgrzf8zsdezhtvmicn1za4gfcv/Luna-3-kotly_instruktsiya.pdf",
     "baxi-main5": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
     "baxi-slim2": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
+    "baxi-eco-nova": "https://baxi.ru/upload/iblock/529/4mcw0hrujibe5n3yrgvbfr578jvjwyk1/ECO-Nova-_do-06.2025_-kotly-_-instruktsiya.pdf",
 }
 
 # Вырезки официальных руководств: slug -> (марка, страница PDF, x0, y0, x1, y1), координаты в пунктах страницы.
@@ -122,6 +125,7 @@ EXCERPT_DEFS = {
     "slim2-qaa73-160": ("baxi-slim2", 27, 60, 527.8, 560, 539.2),
     "slim2-qaa73-162": ("baxi-slim2", 27, 60, 538.7, 560, 550.1),
     "slim2-qaa73-164": ("baxi-slim2", 27, 60, 549.6, 560, 563.8),
+    "baxi-eco-nova-errors": ("baxi-eco-nova", 26, 42, 185, 555, 805),
 }
 
 FAVICON_SVG = (
@@ -486,6 +490,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
     urls = [BASE + "/", BASE + "/kody-oshibok/"]
     urls += [BASE + "/" + slug + "/" for slug, _, _ in active_brands]
     urls += [BASE + "/kody-oshibok/" + e["slug"] + ".html" for e in errors]
+    urls += build_series_pages(ROOT, SITE, BASE, page, esc)
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     (SITE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + BASE + "/sitemap.xml\n", encoding="utf-8")
