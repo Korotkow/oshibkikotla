@@ -172,6 +172,19 @@
       "source_document": "BAXI ECO Nova — руководство по установке и эксплуатации (редакция до 06.2025), раздел 19, печатные страницы 26–30; раздел 20, стр. 31",
       "status": "prepared",
       "note": "Подготовлена отдельная страница серии на основе официального руководства BAXI. Не переносить коды на ECO-4s, LUNA-3, MAIN 5 и другие серии. После успешной сборки, deploy, HTTP 200 и включения URL в sitemap сменить статус на published."
+    },
+    {
+      "task": "Статьи об ошибках котлов",
+      "manufacturer": "BAXI",
+      "model": "ECO Four 24 F / 24 / 1.24 F / 1.14 F / 1.24 / 1.14",
+      "topic": "Обзор кодов неисправностей ECO Four",
+      "title": "Ошибки котла BAXI ECO Four: коды и расшифровка",
+      "slug": "baxi/eco-four",
+      "url": "https://korotkow.github.io/oshibkikotla/baxi/eco-four/",
+      "source_pdf": "https://baxi.ru/upload/iblock/dff/c05nyadmulj4zzk3bpi3nn9qotj3kpn5/Eco-Four-kotly-_-instruktsiya.pdf",
+      "source_document": "BAXI ECO Four, руководство для пользователя 926.237.2-RU, раздел 10, печатная страница 71 (PDF, стр. 7)",
+      "status": "prepared",
+      "note": "Отдельная страница серии; коды E01, E02, E03, E05, E06, E10, E25/E26, E35, E96 проверены по официальному PDF BAXI. Не переносить расшифровки на ECO-4s или ECO Nova. После успешного build, deploy, HTTP 200 и включения URL в sitemap сменить статус на published."
     }
   ]
 }

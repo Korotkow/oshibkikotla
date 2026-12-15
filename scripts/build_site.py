@@ -39,6 +39,7 @@ COVERS = {
     "baxi-main5": "Baxi MAIN 5",
     "baxi-slim2": "Baxi SLIM 2.230 i / 2.300 i / 2.300 Fi",
     "baxi-eco-nova": "BAXI ECO Nova 10F / 14F / 18F / 24F / 1.24F / 31F / 1.31F",
+    "baxi-eco-four": "BAXI ECO Four 24 F / 24 / 1.24 F / 1.14 F / 1.24 / 1.14",
 }
 
 MANUALS = {
@@ -56,6 +57,7 @@ MANUALS = {
     "baxi-main5": "https://baxi.ru/upload/iblock/541/Main-5-kotly-_-instruktsiya.pdf",
     "baxi-slim2": "https://baxi.ru/upload/iblock/eef/judf1pvttafub9ne239gy8e7w31ij5n7/SLIM-2.230i_2.300i_2.300Fi-kotly-chugunnye_instruktsiya.pdf",
     "baxi-eco-nova": "https://baxi.ru/upload/iblock/529/4mcw0hrujibe5n3yrgvbfr578jvjwyk1/ECO-Nova-_do-06.2025_-kotly-_-instruktsiya.pdf",
+    "baxi-eco-four": "https://baxi.ru/upload/iblock/dff/c05nyadmulj4zzk3bpi3nn9qotj3kpn5/Eco-Four-kotly-_-instruktsiya.pdf",
 }
 
 # Вырезки официальных руководств: slug -> (марка, страница PDF, x0, y0, x1, y1), координаты в пунктах страницы.
@@ -126,6 +128,7 @@ EXCERPT_DEFS = {
     "slim2-qaa73-162": ("baxi-slim2", 27, 60, 538.7, 560, 550.1),
     "slim2-qaa73-164": ("baxi-slim2", 27, 60, 549.6, 560, 563.8),
     "baxi-eco-nova-errors": ("baxi-eco-nova", 26, 42, 185, 555, 805),
+    "baxi-eco-four-errors": ("baxi-eco-four", 7, 55, 430, 540, 650),
 }
 
 FAVICON_SVG = (
