@@ -186,6 +186,15 @@ def ensure_build_deps():
 
 
 def page(title, description, body, canonical):
+    OG_COVERS = {"baxi","vaillant","navien","protherm","ariston","bosch","buderus","grand-ital","ferroli","kody-oshibok"}
+    _seg = canonical[len(BASE):].strip("/")
+    _cover_file = "kody-oshibok" if (_seg == "" or _seg == "kody-oshibok" or _seg.startswith("kody-oshibok/")) else _seg.split("/")[0]
+    og_meta = (
+        f'<meta property="og:image" content="{BASE}/assets/covers/{_cover_file}.webp">'
+        f'<meta property="og:title" content="{esc(title)}">'
+        f'<meta property="og:description" content="{esc(description)}">'
+        f'<meta property="og:type" content="article">'
+    ) if _cover_file in OG_COVERS else ""
     verification = (
         '<meta name="yandex-verification" content="bba4b88a5064b4c5" />'
         '<meta name="google-site-verification" content="J0s8G6qbdagPqH50DdB3fyLkryVI2HG400o5mLHJbrE">'
@@ -205,7 +214,7 @@ def page(title, description, body, canonical):
 <link rel="icon" type="image/svg+xml" href="/oshibkikotla/favicon.svg">
 {verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n<script type="application/ld+json">{schema}</script>
+<link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n{og_meta}\n<script type="application/ld+json">{schema}</script>
 <link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=14">
 {YANDEX_METRIKA}
 </head><body>
