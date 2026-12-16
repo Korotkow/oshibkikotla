@@ -75,8 +75,11 @@ def build_series_pages(root, site, base, page, esc):
             '<p><a href="' + esc(x["url"]) + '">' + esc(x["label"]) + '</a></p>'
             for x in item.get("related_links", [])
         )
+        brand_slug = item.get("brand_slug", "baxi")
+        brand_label = item.get("brand_label", "BAXI")
+        brand_href = "/oshibkikotla/" + brand_slug + "/"
         body = (
-            '<p class="muted"><a href="/oshibkikotla/">Главная</a> / <a href="/oshibkikotla/baxi/">BAXI</a> / ' + esc(series) + '</p>' +
+            '<p class="muted"><a href="/oshibkikotla/">Главная</a> / <a href="' + esc(brand_href) + '">' + esc(brand_label) + '</a> / ' + esc(series) + '</p>' +
             '<h1>' + esc(item["title"]) + '</h1><p class="lead">' + esc(item["intro"]) + '</p>' + cover + excerpt +
             '<div class="notice"><strong>Границы применимости.</strong> ' +
             esc(item.get("scope_text", "Материал относится только к моделям: " + models + ". Для другой серии расшифровки могут отличаться.")) +
@@ -92,7 +95,7 @@ def build_series_pages(root, site, base, page, esc):
             '" rel="nofollow noopener">' + esc(item["source_name"]) + '</a>. ' +
             esc("Коды приведены по " + item.get("manual_section", "разделу руководства") + ", " + item.get("manual_pages", "указанным страницам") + ".") +
             '</p>' + faq + related +
-            '<p><a href="/oshibkikotla/baxi/">Все проверенные материалы по котлам BAXI</a></p>'
+            '<p><a href="' + esc(brand_href) + '">Все материалы по котлам ' + esc(brand_label) + '</a></p>'
         )
         out = site / slug
         out.mkdir(parents=True, exist_ok=True)
