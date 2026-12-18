@@ -215,7 +215,7 @@ def page(title, description, body, canonical):
 {verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n{og_meta}\n<script type="application/ld+json">{schema}</script>
-<link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=14">
+<link rel="stylesheet" href="/oshibkikotla/assets/style.css?v=15">
 {YANDEX_METRIKA}
 </head><body>
 <header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><span class="top-note">Справочник неисправностей</span><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><a class="promo-link" data-href="https://ipkorotkov.online/" rel="nofollow noopener"><img src="/oshibkikotla/assets/promo.webp" alt="" loading="lazy"><span>Услуги программиста</span></a></header>
@@ -368,10 +368,10 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 .qsrc{margin-top:10px;color:var(--muted);font-size:14px}
 .verifybox{padding:16px 20px;border:2px solid #f0883e;background:rgba(240,136,62,.08);border-radius:10px;margin:28px 0;font-size:17px}
 .cover{margin:28px 0;text-align:center}
-.cover img{max-width:300px;border:1px solid var(--line);border-radius:8px}
+.cover img{width:auto;height:auto;max-width:100%;max-height:420px;object-fit:contain;display:block;margin-inline:auto;border:1px solid var(--line);border-radius:8px}
 .cover figcaption{color:var(--muted);font-size:14px;margin-top:8px}
 .excerpt{margin:24px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px}
-.excerpt img{width:100%;height:auto;border:1px solid #e5e5e5;border-radius:6px}
+.excerpt img{width:auto;max-width:100%;height:auto;display:block;margin-inline:auto;object-fit:contain;border:1px solid #e5e5e5;border-radius:6px}
 .excerpt figcaption{color:var(--muted);font-size:14px;margin-top:10px}
 .top-note{color:var(--muted)}
 .promo-link{display:flex;align-items:center;gap:8px;color:var(--accent);text-decoration:none;font-weight:650;font-size:15px;white-space:nowrap;cursor:pointer}
