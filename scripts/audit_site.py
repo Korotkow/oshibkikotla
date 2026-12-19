@@ -5,6 +5,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+from build_site import EXCERPT_DEFS
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -107,6 +108,28 @@ def main():
         robots_text = robots.read_text(encoding="utf-8")
         if "Sitemap:" not in robots_text:
             warnings.append("robots.txt не содержит ссылку на sitemap")
+
+    # Verify generated official-manual excerpt assets before publication.
+    excerpt_dir = SITE / "assets" / "excerpts"
+    try:
+        from PIL import Image
+        for slug in EXCERPT_DEFS:
+            image_path = excerpt_dir / (slug + ".webp")
+            if not image_path.exists():
+                errors.append(f"assets/excerpts/{slug}.webp: отсутствует вырезка руководства")
+                continue
+            try:
+                with Image.open(image_path) as image:
+                    width, height = image.size
+                    if width < 400 or height < 130:
+                        errors.append(
+                            f"assets/excerpts/{slug}.webp: слишком маленькая вырезка {width}x{height}"
+                        )
+                    image.verify()
+            except Exception as image_error:
+                errors.append(f"assets/excerpts/{slug}.webp: изображение повреждено ({image_error})")
+    except ImportError:
+        errors.append("Pillow недоступен: невозможно проверить изображения фрагментов руководств")
 
     # Check local links that point into the project site.
     missing = set()
