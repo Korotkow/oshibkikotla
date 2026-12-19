@@ -90,7 +90,7 @@ EXCERPT_DEFS = {
     "turbotec-f33": ("vaillant-tec", 20, 35, 289, 415, 357),
     "atmotec-f36": ("vaillant-tec", 20, 35, 340, 415, 403),
     "ecotec-f75": ("vaillant-ecotec", 13, 295, 555, 580, 758),
-    "egis-plus-108": ("ariston-egis-plus", 8, 35, 405, 350, 535),
+    "egis-plus-108": ("ariston-egis-plus", 7, 35, 405, 350, 535),
     "gepard-f28": ("protherm-gepard", 18, 80, 180, 190, 295),
     "luna3-e01": ("baxi-luna3", 8, 35, 256.1, 560, 277.2),
     "luna3-e02": ("baxi-luna3", 8, 35, 290.4, 560, 311.5),
