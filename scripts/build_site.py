@@ -170,6 +170,19 @@ def read_json(path, default):
         return default
 
 
+def padded_excerpt_rect(fitz_module, page, x0, y0, x1, y1, min_width=320, min_height=70, margin=6):
+    """Expand tiny row crops so the selected manual text remains readable with context."""
+    page_rect = page.rect
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    width = max(x1 - x0 + margin * 2, min_width)
+    height = max(y1 - y0 + margin * 2, min_height)
+    width = min(width, page_rect.width)
+    height = min(height, page_rect.height)
+    left = max(page_rect.x0, min(cx - width / 2, page_rect.x1 - width))
+    top = max(page_rect.y0, min(cy - height / 2, page_rect.y1 - height))
+    return fitz_module.Rect(left, top, left + width, top + height)
+
+
 def ensure_build_deps():
     try:
         import pymupdf  # noqa: F401
@@ -276,14 +289,15 @@ def main():
                 continue
             try:
                 doc = fitz.open(pdf_file)
-                pix = doc[page_no - 1].get_pixmap(matrix=fitz.Matrix(2.0, 2.0), clip=fitz.Rect(ex0, ey0, ex1, ey1), alpha=False)
+                clip = padded_excerpt_rect(fitz, doc[page_no - 1], ex0, ey0, ex1, ey1)
+                pix = doc[page_no - 1].get_pixmap(matrix=fitz.Matrix(2.5, 2.5), clip=clip, alpha=False)
                 blob = None
                 try:
                     from PIL import Image as _PilImage
                     import io as _PilIo
                     img = _PilImage.frombytes("RGB", (pix.width, pix.height), pix.samples).convert("L")
                     buf = _PilIo.BytesIO()
-                    img.save(buf, "WEBP", quality=60, method=6)
+                    img.save(buf, "WEBP", quality=78, method=6)
                     blob = buf.getvalue()
                 except ImportError:
                     blob = pix.tobytes("png")
@@ -451,7 +465,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
             exc_brand, exc_pg = EXCERPT_DEFS[slug][0], EXCERPT_DEFS[slug][1]
             extra_html += (
                 f'<figure class="excerpt"><img src="/oshibkikotla/assets/excerpts/{slug}.webp" alt="Фрагмент официального руководства: ошибка {code}" loading="lazy">'
-                f'<figcaption>Фрагмент официального руководства ({brand}, стр. {exc_pg}) — сверяйте с вашей моделью.</figcaption></figure>'
+                f'<figcaption>Фрагмент документа «{source_name}», стр. {exc_pg}. Фрагмент приведён для сверки кода; полное руководство — по ссылке ниже.</figcaption></figure>'
             )
         cover_key = "vaillant-ecotec" if slug.startswith("ecotec") else ("vaillant-tec" if brand_slug == "vaillant" else brand_slug)
         if brand_slug == "baxi":
