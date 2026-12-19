@@ -48,6 +48,7 @@ MANUALS = {
     "buderus": "https://kermi-fko.ru/files/editors/Doc/Buderus/Logamax%20U072/6720882241-buderus.pdf",
     "navien": "https://termo-volga.ru/upload/iblock/d78/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%20USER%20MANUAL_Deluxe_Coaxial(10K-30K).pdf",
     "ferroli": "https://service.ferroli.ru/files/12983",
+    "grand-ital": "https://storage.by.prom.st/98709_debora_instruk__lzovatelya.pdf",
     "ariston": "https://www.c-o-k.ru/library/instructions/ariston/gazovie-nastennie-kotly/20264/67444.pdf",
     "ariston-egis-plus": "https://teplo-polus.if.ua/instructions/Ariston/EGIS_PLUS_24.pdf",
     "protherm": "https://www.c-o-k.ru/library/instructions/protherm/gazovie-nastennie-kotly/17892/62215.pdf",
@@ -132,6 +133,18 @@ EXCERPT_DEFS = {
     "baxi-eco-nova-errors": ("baxi-eco-nova", 26, 42, 185, 555, 805),
     "baxi-eco-four-errors": ("baxi-eco-four", 7, 55, 430, 540, 650),
     "baxi-eco-4s-errors": ("baxi-eco-4s", 7, 50, 365, 555, 690),
+    "debora-e1": ("grand-ital", 36, 30, 30, 565, 810),
+    "debora-e2": ("grand-ital", 36, 30, 30, 565, 810),
+    "debora24a-e3": ("grand-ital", 36, 30, 30, 565, 810),
+    "debora24s-e3": ("grand-ital", 36, 30, 30, 565, 810),
+    "debora-e4": ("grand-ital", 36, 30, 30, 565, 810),
+    "debora-e5": ("grand-ital", 37, 30, 30, 565, 810),
+    "debora-e6": ("grand-ital", 37, 30, 30, 565, 810),
+    "debora-e15": ("grand-ital", 37, 30, 30, 565, 810),
+    "debora-e76": ("grand-ital", 37, 30, 30, 565, 810),
+    "debora-e78": ("grand-ital", 37, 30, 30, 565, 810),
+    "debora-e31": ("grand-ital", 11, 30, 30, 565, 810),
+    "debora-e99": ("grand-ital", 11, 30, 30, 565, 810),
 }
 
 FAVICON_SVG = (
