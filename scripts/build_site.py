@@ -64,6 +64,12 @@ MANUALS = {
 }
 
 # Вырезки официальных руководств: slug -> (марка, страница PDF, x0, y0, x1, y1), координаты в пунктах страницы.
+EXCERPT_SEARCH = {
+    # Text anchors are used where the old hand-entered coordinates pointed at a neighboring code.
+    "gepard-f28": ("F.28", 150),
+    "egis-plus-108": ("108", 110),
+}
+
 EXCERPT_DEFS = {
     "gaz6000-c6": ("bosch", 38, 35, 274, 560, 322),
     "gaz6000-c7": ("bosch", 38, 35, 322, 560, 346),
@@ -302,8 +308,20 @@ def main():
                 continue
             try:
                 doc = fitz.open(pdf_file)
-                clip = padded_excerpt_rect(fitz, doc[page_no - 1], ex0, ey0, ex1, ey1)
-                pix = doc[page_no - 1].get_pixmap(matrix=fitz.Matrix(2.5, 2.5), clip=clip, alpha=False)
+                page_obj = doc[page_no - 1]
+                search_spec = EXCERPT_SEARCH.get(slug_key)
+                matches = page_obj.search_for(search_spec[0]) if search_spec else []
+                if matches:
+                    target = matches[0]
+                    clip = fitz.Rect(
+                        page_obj.rect.x0 + 30,
+                        max(page_obj.rect.y0, target.y0 - 12),
+                        page_obj.rect.x1 - 30,
+                        min(page_obj.rect.y1, target.y1 + search_spec[1]),
+                    )
+                else:
+                    clip = padded_excerpt_rect(fitz, page_obj, ex0, ey0, ex1, ey1)
+                pix = page_obj.get_pixmap(matrix=fitz.Matrix(2.5, 2.5), clip=clip, alpha=False)
                 blob = None
                 try:
                     from PIL import Image as _PilImage
