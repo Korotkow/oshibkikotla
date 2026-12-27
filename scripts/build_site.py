@@ -88,7 +88,7 @@ EXCERPT_DEFS = {
     "divatech-a01": ("ferroli", 21, 14, 79, 298, 332),
     "divatech-f05": ("ferroli", 23, 14, 22, 298, 316),
     "divatech-f37": ("ferroli", 24, 14, 270, 298, 351),
-    "clasevo-108": ("ariston", 30, 26, 307, 300, 454),
+    "clasevo-108": ("ariston", 30, 26, 307, 400, 454),
     "panther-f20": ("protherm", 9, 35, 161, 560, 272),
     "panther-f22": ("protherm", 9, 35, 271, 560, 527),
     "turbotec-f22": ("vaillant-tec", 20, 35, 145, 415, 187),
@@ -126,16 +126,16 @@ EXCERPT_DEFS = {
     "slim2-ind10-ind8-datchik-tyagi": ("baxi-slim2", 9, 35, 343.7, 560, 577.9),
     "slim2-ind9-ind8-peregrev": ("baxi-slim2", 9, 35, 411.5, 560, 524.5),
     "slim2-ind8-blok-gaza": ("baxi-slim2", 9, 35, 525.1, 560, 666.4),
-    "slim2-qaa73-10": ("baxi-slim2", 27, 60, 443.6, 560, 454.9),
-    "slim2-qaa73-20": ("baxi-slim2", 27, 60, 454.4, 560, 465.8),
-    "slim2-qaa73-50": ("baxi-slim2", 27, 60, 465.3, 560, 476.6),
-    "slim2-qaa73-60": ("baxi-slim2", 27, 60, 476.1, 560, 487.5),
-    "slim2-qaa73-110": ("baxi-slim2", 27, 60, 487.0, 560, 498.3),
-    "slim2-qaa73-133": ("baxi-slim2", 27, 60, 497.8, 560, 509.1),
-    "slim2-qaa73-151": ("baxi-slim2", 27, 60, 508.6, 560, 528.3),
-    "slim2-qaa73-160": ("baxi-slim2", 27, 60, 527.8, 560, 539.2),
-    "slim2-qaa73-162": ("baxi-slim2", 27, 60, 538.7, 560, 550.1),
-    "slim2-qaa73-164": ("baxi-slim2", 27, 60, 549.6, 560, 563.8),
+    "slim2-qaa73-10": ("baxi-slim2", 27, 60, 443.6, 590, 454.9),
+    "slim2-qaa73-20": ("baxi-slim2", 27, 60, 454.4, 590, 465.8),
+    "slim2-qaa73-50": ("baxi-slim2", 27, 60, 465.3, 590, 476.6),
+    "slim2-qaa73-60": ("baxi-slim2", 27, 60, 476.1, 590, 487.5),
+    "slim2-qaa73-110": ("baxi-slim2", 27, 60, 487.0, 590, 498.3),
+    "slim2-qaa73-133": ("baxi-slim2", 27, 60, 497.8, 590, 509.1),
+    "slim2-qaa73-151": ("baxi-slim2", 27, 60, 508.6, 590, 528.3),
+    "slim2-qaa73-160": ("baxi-slim2", 27, 60, 527.8, 590, 539.2),
+    "slim2-qaa73-162": ("baxi-slim2", 27, 60, 538.7, 590, 550.1),
+    "slim2-qaa73-164": ("baxi-slim2", 27, 60, 549.6, 590, 563.8),
     "baxi-eco-nova-errors": ("baxi-eco-nova", 26, 42, 185, 555, 805),
     "baxi-eco-four-errors": ("baxi-eco-four", 7, 55, 430, 540, 650),
     "baxi-eco-4s-errors": ("baxi-eco-4s", 7, 50, 365, 555, 690),
@@ -321,7 +321,8 @@ def main():
                     )
                 else:
                     clip = padded_excerpt_rect(fitz, page_obj, ex0, ey0, ex1, ey1)
-                pix = page_obj.get_pixmap(matrix=fitz.Matrix(2.5, 2.5), clip=clip, alpha=False)
+                scale = 3.0 if slug_key.startswith("slim2-qaa73-") else 2.5
+                pix = page_obj.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip, alpha=False)
                 blob = None
                 try:
                     from PIL import Image as _PilImage
