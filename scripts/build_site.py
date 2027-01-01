@@ -7,6 +7,7 @@ import urllib.request
 import shutil
 from pathlib import Path
 from build_series_pages import build_series_pages
+from build_articles import build_articles
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -552,6 +553,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
     urls += [BASE + "/" + slug + "/" for slug, _, _ in active_brands]
     urls += [BASE + "/kody-oshibok/" + e["slug"] + ".html" for e in errors]
     urls += build_series_pages(ROOT, SITE, BASE, page, esc)
+    urls += build_articles(ROOT, SITE, BASE, page, esc)
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     (SITE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + BASE + "/sitemap.xml\n", encoding="utf-8")
